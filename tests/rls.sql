@@ -1,0 +1,11 @@
+begin;
+insert into auth.users (id) values ('7f1aac11-0b4f-4641-8123-c721bc638030'),('7f1aac11-0b4f-4641-8123-c721bc638031');
+set local role authenticated;
+select set_config('request.jwt.claims','{"sub":"7f1aac11-0b4f-4641-8123-c721bc638030","role":"authenticated"}',true);
+insert into public.plans(data) values('{"lists":[]}');
+do $$ begin if (select count(*) from public.plans)<>1 then raise exception 'Owner read failed';end if; end $$;
+select set_config('request.jwt.claims','{"sub":"7f1aac11-0b4f-4641-8123-c721bc638031","role":"authenticated"}',true);
+do $$ begin if (select count(*) from public.plans)<>0 then raise exception 'Cross-read';end if;
+update public.plans set version=2;
+if found then raise exception 'Cross-write'; end if; end $$;
+select count(*) as visible_to_second_account from public.plans;rollback;

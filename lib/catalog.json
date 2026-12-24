@@ -326,5 +326,229 @@
         ]
       }
     ]
+  },
+  {
+    "id": "a520mh-3-1",
+    "cat": "board",
+    "brand": "Biostar",
+    "model": "A520M",
+    "variant": "A520MH 3.1",
+    "sku": "A520MH-3.1",
+    "spec": {
+      "Socket": "AM4",
+      "RAM": "DDR4",
+      "Chipset": "A520",
+      "Formato": "mATX"
+    },
+    "condition": "Novo",
+    "warranty": 12,
+    "offers": [
+      {
+        "id": "pichau-a520mh-3-1",
+        "store": "Pichau",
+        "url": "https://www.pichau.com.br/placa-mae-biostar-a520m-ddr4-socket-amd-am4-m-atx-chipset-amd-a520-a520mh-3-1",
+        "points": [
+          {
+            "at": "2026-12-24T19:39:00Z",
+            "pix": 42999,
+            "card": 50587,
+            "part": 4216,
+            "months": 12,
+            "stock": "unknown"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "b550m-a-pro",
+    "cat": "board",
+    "brand": "MSI",
+    "model": "B550M-A",
+    "variant": "PRO",
+    "sku": "B550M-A-PRO",
+    "spec": {
+      "Socket": "AM4",
+      "RAM": "DDR4",
+      "Chipset": "B550",
+      "Formato": "mATX"
+    },
+    "condition": "Novo",
+    "warranty": 12,
+    "offers": [
+      {
+        "id": "pichau-b550m-a-pro",
+        "store": "Pichau",
+        "url": "https://www.pichau.com.br/placa-mae-msi-b550m-a-pro-ddr4-socket-am4-m-atx-chipset-amd-b550-b550m-a-pro",
+        "points": [
+          {
+            "at": "2026-12-24T19:39:00Z",
+            "pix": 49999,
+            "card": 58822,
+            "part": 4902,
+            "months": 12,
+            "stock": "unknown"
+          }
+        ]
+      },
+      {
+        "id": "terabyte-b550m-a-pro",
+        "store": "TerabyteShop",
+        "seller": "TerabyteShop",
+        "url": "https://www.terabyteshop.com.br/produto/18646/placa-mae-msi-b550m-a-pro-chipset-b550-amd-am4-matx-ddr4",
+        "points": [
+          {
+            "at": "2026-12-24T19:45:00Z",
+            "pix": 56999,
+            "card": 67058,
+            "months": 12,
+            "part": 5588,
+            "stock": "in"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "snv3s-500g",
+    "cat": "ssd",
+    "brand": "Kingston",
+    "model": "NV3",
+    "variant": "500 GB",
+    "sku": "SNV3S-500G",
+    "spec": {
+      "Capacidade": "500 GB",
+      "Formato": "M.2 2280",
+      "Protocolo": "NVMe",
+      "Leitura": "5.000 MB/s",
+      "Gravação": "3.000 MB/s"
+    },
+    "condition": "Novo",
+    "warranty": 12,
+    "offers": [
+      {
+        "id": "pichau-snv3s-500g",
+        "store": "Pichau",
+        "url": "https://www.pichau.com.br/ssd-kingston-nv3-500gb-m-2-2280-pcie-nvme-leitura-5000mb-s-gravacao-3000mb-s-snv3s-500g",
+        "points": [
+          {
+            "at": "2026-12-24T19:39:00Z",
+            "pix": 79999,
+            "card": 94116,
+            "part": 7843,
+            "months": 12,
+            "stock": "unknown"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cp-9020278-br",
+    "cat": "psu",
+    "brand": "Corsair",
+    "model": "CX650",
+    "variant": "650 W",
+    "sku": "CP-9020278-BR",
+    "spec": {
+      "Potência": 650,
+      "Certificação": "80 Plus Bronze"
+    },
+    "condition": "Novo",
+    "warranty": 12,
+    "offers": [
+      {
+        "id": "pichau-cp-9020278-br",
+        "store": "Pichau",
+        "url": "https://www.pichau.com.br/fonte-corsair-cx650-650w-80-plus-bronze-preto-cp-9020278-br",
+        "points": [
+          {
+            "at": "2026-12-24T19:39:00Z",
+            "pix": 35999,
+            "card": 42352,
+            "part": 3529,
+            "months": 12,
+            "stock": "unknown"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ca-603b",
+    "cat": "box",
+    "brand": "Redragon",
+    "model": "Aeroflow",
+    "variant": "Preto",
+    "sku": "CA-603B",
+    "spec": {
+      "Torre": "Mid Tower"
+    },
+    "condition": "Novo",
+    "warranty": 12,
+    "offers": [
+      {
+        "id": "pichau-ca-603b",
+        "store": "Pichau",
+        "url": "https://www.pichau.com.br/gabinete-gamer-redragon-aeroflow-mid-tower-preto-ca-603b",
+        "points": [
+          {
+            "at": "2026-12-24T19:39:00Z",
+            "pix": 33999,
+            "card": 39999,
+            "part": 3333,
+            "months": 12,
+            "stock": "unknown"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "r-ag200-bknnmn-g",
+    "cat": "cooler",
+    "brand": "DeepCool",
+    "model": "Gammaxx AG200",
+    "variant": "92 mm",
+    "sku": "R-AG200-BKNNMN-G",
+    "spec": {
+      "Socket": "AM5,AM4,LGA1700,LGA1200,LGA1151,LGA1150,LGA1155",
+      "Ventoinha": "92 mm"
+    },
+    "condition": "Novo",
+    "warranty": 12,
+    "offers": [
+      {
+        "id": "pichau-r-ag200-bknnmn-g",
+        "store": "Pichau",
+        "url": "https://www.pichau.com.br/cooler-para-processador-deepcool-gammaxx-ag200-92mm-r-ag200-bknnmn-g",
+        "points": [
+          {
+            "at": "2026-12-24T19:39:00Z",
+            "pix": 7999,
+            "card": 9411,
+            "part": 1046,
+            "months": 9,
+            "stock": "unknown"
+          }
+        ]
+      },
+      {
+        "id": "terabyte-r-ag200-bknnmn-g",
+        "store": "TerabyteShop",
+        "seller": "TerabyteShop",
+        "url": "https://www.terabyteshop.com.br/produto/23608/cooler-para-processador-deepcool-gammaxx-ag200-92mm-intel-amd-r-ag200-bknnmn-g",
+        "points": [
+          {
+            "at": "2026-12-24T19:45:00Z",
+            "pix": 7999,
+            "card": 9411,
+            "months": 4,
+            "part": 2353,
+            "stock": "in"
+          }
+        ]
+      }
+    ]
   }
 ]
