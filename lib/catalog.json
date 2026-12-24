@@ -192,6 +192,18 @@
             "stock": "unknown"
           }
         ]
+      },
+      {
+        "id": "terabyte-90-ga41zz-00uanf",
+        "store": "TerabyteShop",
+        "seller": "TerabyteShop",
+        "url": "https://www.terabyteshop.com.br/produto/25051/placa-de-video-asrock-amd-radeon-rx-7600-challenger-oc-8gb-gddr6-fsr-ray-tracing-90-ga41zz-00uanf",
+        "points": [
+          {
+            "at": "2026-12-24T19:59:00Z",
+            "stock": "out"
+          }
+        ]
       }
     ]
   },
@@ -545,6 +557,496 @@
             "card": 9411,
             "months": 4,
             "part": 2353,
+            "stock": "in"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kf556c40bb-16",
+    "cat": "ram",
+    "brand": "Kingston",
+    "model": "Fury Beast DDR5",
+    "variant": "16 GB · 1 × 16 GB",
+    "sku": "KF556C40BB-16",
+    "spec": {
+      "RAM": "DDR5",
+      "GB": 16,
+      "Kit": "1 × 16 GB",
+      "Frequência": "5600 MHz",
+      "Latência": "C40"
+    },
+    "condition": "Novo",
+    "warranty": 12,
+    "offers": [
+      {
+        "id": "pichau-kf556c40bb-16",
+        "store": "Pichau",
+        "url": "https://www.pichau.com.br/memoria-kingston-fury-beast-16gb-1x16gb-ddr5-5600mhz-c40-preta-kf556c40bb-16",
+        "points": [
+          {
+            "at": "2026-12-24T19:59:00Z",
+            "pix": 249899,
+            "card": 293999,
+            "part": 24500,
+            "months": 12,
+            "stock": "unknown"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kf556c40bbk2-16",
+    "cat": "ram",
+    "brand": "Kingston",
+    "model": "Fury Beast DDR5",
+    "variant": "16 GB · 2 × 8 GB",
+    "sku": "KF556C40BBK2-16",
+    "spec": {
+      "RAM": "DDR5",
+      "GB": 16,
+      "Kit": "2 × 8 GB",
+      "Frequência": "5600 MHz",
+      "Latência": "C40"
+    },
+    "condition": "Novo",
+    "warranty": 12,
+    "offers": [
+      {
+        "id": "pichau-kf556c40bbk2-16",
+        "store": "Pichau",
+        "url": "https://www.pichau.com.br/memoria-kingston-fury-beast-16gb-2x8gb-ddr5-5600mhz-c40-preto-kf556c40bbk2-16",
+        "points": [
+          {
+            "at": "2026-12-24T19:59:00Z",
+            "pix": 189999,
+            "card": 223528,
+            "part": 18627,
+            "months": 12,
+            "stock": "unknown"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ne7506ts19t1-gb2061s",
+    "cat": "gpu",
+    "brand": "Palit",
+    "model": "GeForce RTX 5060 Ti",
+    "variant": "Infinity 3 OC",
+    "sku": "NE7506TS19T1-GB2061S",
+    "spec": {
+      "Memória": "16 GB GDDR7",
+      "Barramento": "128 bits"
+    },
+    "condition": "Novo",
+    "warranty": 12,
+    "offers": [
+      {
+        "id": "pichau-ne7506ts19t1-gb2061s",
+        "store": "Pichau",
+        "url": "https://www.pichau.com.br/placa-de-video-palit-geforce-rtx-5060-ti-infinity-3-oc-16gb-gddr7-128-bit-ne7506ts19t1-gb2061s",
+        "points": [
+          {
+            "at": "2026-12-24T19:59:00Z",
+            "pix": 409999,
+            "card": 482352,
+            "part": 40196,
+            "months": 12,
+            "stock": "unknown"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gv-n506tgaming-16gd",
+    "cat": "gpu",
+    "brand": "Gigabyte",
+    "model": "GeForce RTX 5060 Ti",
+    "variant": "Gaming",
+    "sku": "GV-N506TGAMING-16GD",
+    "spec": {
+      "Memória": "16 GB GDDR7",
+      "Barramento": "128 bits"
+    },
+    "condition": "Novo",
+    "warranty": 12,
+    "offers": [
+      {
+        "id": "pichau-gv-n506tgaming-16gd",
+        "store": "Pichau",
+        "url": "https://www.pichau.com.br/placa-de-video-gigabyte-geforce-rtx-5060-ti-gaming-16gb-gddr7-128-bit-gv-n506tgaming-16gd",
+        "points": [
+          {
+            "at": "2026-12-24T19:59:00Z",
+            "pix": 399999,
+            "card": 470587,
+            "part": 39216,
+            "months": 12,
+            "stock": "unknown"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "100-100001488box",
+    "cat": "cpu",
+    "brand": "AMD",
+    "model": "Ryzen 5 5600GT",
+    "variant": "BOX",
+    "sku": "100-100001488BOX",
+    "spec": {
+      "Socket": "AM4",
+      "Núcleos": 6,
+      "Threads": 12,
+      "Turbo": "4,6 GHz"
+    },
+    "condition": "Novo",
+    "warranty": 12,
+    "offers": [
+      {
+        "id": "pichau-100-100001488box",
+        "store": "Pichau",
+        "url": "https://www.pichau.com.br/processador-amd-ryzen-5-5600gt-6-core-12-threads-3-6ghz-4-6ghz-turbo-cache-19mb-am4-100-100001488box",
+        "points": [
+          {
+            "at": "2026-12-24T19:59:00Z",
+            "pix": 109999,
+            "card": 129411,
+            "part": 10784,
+            "months": 12,
+            "stock": "unknown"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "k552rgb-1-rd",
+    "cat": "keyboard",
+    "brand": "Redragon",
+    "model": "Kumara RGB",
+    "variant": "Switch vermelho",
+    "sku": "K552RGB-1-RD",
+    "spec": {
+      "Tipo": "Mecânico",
+      "Switch": "Vermelho",
+      "Iluminação": "RGB"
+    },
+    "condition": "Novo",
+    "warranty": 12,
+    "offers": [
+      {
+        "id": "pichau-k552rgb-1-rd",
+        "store": "Pichau",
+        "url": "https://www.pichau.com.br/teclado-gaming-redragon-kumara-mecanico-rgb-switch-vermelho-k552rgb-1",
+        "points": [
+          {
+            "at": "2026-12-24T19:59:00Z",
+            "pix": 23599,
+            "card": 27763,
+            "part": 2314,
+            "months": 12,
+            "stock": "unknown"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "k552rgb-1",
+    "cat": "keyboard",
+    "brand": "Redragon",
+    "model": "Kumara RGB",
+    "variant": "Switch preto",
+    "sku": "K552RGB-1",
+    "spec": {
+      "Tipo": "Mecânico",
+      "Switch": "Preto",
+      "Iluminação": "RGB"
+    },
+    "condition": "Novo",
+    "warranty": 12,
+    "offers": [
+      {
+        "id": "pichau-k552rgb-1",
+        "store": "Pichau",
+        "url": "https://www.pichau.com.br/teclado-gaming-redragon-kumara-mecanico-led-rgb-k552rgb-1",
+        "points": [
+          {
+            "at": "2026-12-24T19:59:00Z",
+            "pix": 20999,
+            "card": 24705,
+            "part": 2059,
+            "months": 12,
+            "stock": "unknown"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "960-001615",
+    "cat": "cam",
+    "brand": "Logitech",
+    "model": "Brio 100",
+    "variant": "Branca",
+    "sku": "960-001615",
+    "spec": {
+      "Resolução": "1080p",
+      "Conexão": "USB"
+    },
+    "condition": "Novo",
+    "warranty": 12,
+    "offers": [
+      {
+        "id": "pichau-960-001615",
+        "store": "Pichau",
+        "url": "https://www.pichau.com.br/webcam-logitech-brio-100-fhd-1080p-usb-branco-960-001615",
+        "points": [
+          {
+            "at": "2026-12-24T19:59:00Z",
+            "pix": 25999,
+            "card": 30587,
+            "part": 2549,
+            "months": 12,
+            "stock": "unknown"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "910-005793",
+    "cat": "mouse",
+    "brand": "Logitech",
+    "model": "G203",
+    "variant": "Preto",
+    "sku": "910-005793",
+    "spec": {
+      "DPI": 8000,
+      "Botões": 6,
+      "Cor": "Preto"
+    },
+    "condition": "Novo",
+    "warranty": 12,
+    "offers": [
+      {
+        "id": "pichau-910-005793",
+        "store": "Pichau",
+        "url": "https://www.pichau.com.br/mouse-gamer-logitech-g203-rgb-8000dpi-6-botoes-preto-910-005793",
+        "points": [
+          {
+            "at": "2026-12-24T19:59:00Z",
+            "pix": 14999,
+            "card": 17646,
+            "part": 1471,
+            "months": 12,
+            "stock": "unknown"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "910-005794",
+    "cat": "mouse",
+    "brand": "Logitech",
+    "model": "G203",
+    "variant": "Branco",
+    "sku": "910-005794",
+    "spec": {
+      "DPI": 8000,
+      "Botões": 6,
+      "Cor": "Branco"
+    },
+    "condition": "Novo",
+    "warranty": 12,
+    "offers": [
+      {
+        "id": "pichau-910-005794",
+        "store": "Pichau",
+        "url": "https://www.pichau.com.br/mouse-gamer-logitech-g203-rgb-8000dpi-6-botoes-branco-910-005794",
+        "points": [
+          {
+            "at": "2026-12-24T19:59:00Z",
+            "pix": 13999,
+            "card": 16469,
+            "part": 1372,
+            "months": 12,
+            "stock": "unknown"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "rm-mg-nv02-fb",
+    "cat": "mouse",
+    "brand": "Rise Mode",
+    "model": "Nova 02",
+    "variant": "Preto",
+    "sku": "RM-MG-NV02-FB",
+    "spec": {
+      "DPI": 7200,
+      "Botões": 6,
+      "Cor": "Preto"
+    },
+    "condition": "Novo",
+    "warranty": 12,
+    "offers": [
+      {
+        "id": "terabyte-rm-mg-nv02-fb",
+        "store": "TerabyteShop",
+        "seller": "TerabyteShop",
+        "url": "https://www.terabyteshop.com.br/produto/40986/mouse-gamer-rise-mode-nova-02-rgb-7200-dpi-6-botoes-preto-rm-mg-nv02-b",
+        "points": [
+          {
+            "at": "2026-12-24T19:59:00Z",
+            "pix": 4399,
+            "card": 5175,
+            "part": 2588,
+            "months": 2,
+            "stock": "in"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "pmgbrbv",
+    "cat": "mouse",
+    "brand": "PCYes",
+    "model": "Basaran Black Vulcan",
+    "variant": "Preto",
+    "sku": "PMGBRBV",
+    "spec": {
+      "DPI": 12400,
+      "Botões": 6,
+      "Cor": "Preto"
+    },
+    "condition": "Novo",
+    "warranty": 12,
+    "offers": [
+      {
+        "id": "terabyte-pmgbrbv",
+        "store": "TerabyteShop",
+        "seller": "TerabyteShop",
+        "url": "https://www.terabyteshop.com.br/produto/34339/mouse-gamer-pcyes-basaran-black-vulcan-rgb-12400-dpi-pwm-3327-6-botoes-preto-pmgbrbv",
+        "points": [
+          {
+            "at": "2026-12-24T19:59:00Z",
+            "pix": 6999,
+            "card": 8234,
+            "part": 2059,
+            "months": 4,
+            "stock": "in"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mm-712-wwoh1",
+    "cat": "mouse",
+    "brand": "Cooler Master",
+    "model": "MM712",
+    "variant": "Branco",
+    "sku": "MM-712-WWOH1",
+    "spec": {
+      "DPI": 19000,
+      "Botões": 6,
+      "Cor": "Branco"
+    },
+    "condition": "Novo",
+    "warranty": 12,
+    "offers": [
+      {
+        "id": "terabyte-mm-712-wwoh1",
+        "store": "TerabyteShop",
+        "seller": "TerabyteShop",
+        "url": "https://www.terabyteshop.com.br/produto/44477/mouse-gamer-cooler-master-mm712-rgb-19000-dpi-6-botoes-wireless-bluetooth-24ghz-branco-mm-712-wwoh1",
+        "points": [
+          {
+            "at": "2026-12-24T19:59:00Z",
+            "pix": 32999,
+            "card": 38822,
+            "part": 3235,
+            "months": 12,
+            "stock": "in"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "snv3s-1000g-60m",
+    "cat": "ssd",
+    "brand": "Kingston",
+    "model": "NV3",
+    "variant": "1 TB · 60 meses",
+    "sku": "SNV3S/1000G",
+    "spec": {
+      "Capacidade": "1 TB",
+      "Formato": "M.2 2280",
+      "Protocolo": "NVMe",
+      "Leitura": "6.000 MB/s",
+      "Gravação": "4.000 MB/s"
+    },
+    "condition": "Novo",
+    "warranty": 60,
+    "offers": [
+      {
+        "id": "terabyte-snv3s-1000g-60m",
+        "store": "TerabyteShop",
+        "seller": "TerabyteShop",
+        "url": "https://www.terabyteshop.com.br/produto/31564/ssd-kingston-nv3-1tb-m2-nvme-2280-pcie-40-leitura-6000mbs-e-gravacao-4000mbs-snv3s1000g",
+        "points": [
+          {
+            "at": "2026-12-24T19:59:00Z",
+            "pix": 119990,
+            "card": 141165,
+            "part": 11764,
+            "months": 12,
+            "stock": "in"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "b650m-gaming-wifi-rev-1-0",
+    "cat": "board",
+    "brand": "Gigabyte",
+    "model": "B650M Gaming WiFi",
+    "variant": "Rev. 1.0",
+    "sku": "B650M GAMING WIFI (rev. 1.0)",
+    "spec": {
+      "Chipset": "B650",
+      "Socket": "AM5",
+      "Formato": "mATX",
+      "RAM": "DDR5"
+    },
+    "condition": "Novo",
+    "warranty": 12,
+    "offers": [
+      {
+        "id": "terabyte-b650m-gaming-wifi-rev-1-0",
+        "store": "TerabyteShop",
+        "seller": "TerabyteShop",
+        "url": "https://www.terabyteshop.com.br/produto/28490/placa-mae-gigabyte-b650m-gaming-wifi-chipset-b650-amd-am5-m-atx-ddr5",
+        "points": [
+          {
+            "at": "2026-12-24T19:59:00Z",
+            "pix": 84999,
+            "card": 99999,
+            "part": 8333,
+            "months": 12,
             "stock": "in"
           }
         ]

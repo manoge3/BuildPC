@@ -53,7 +53,7 @@ export function Icon({ cat, size = 21 }: { cat: string; size?: number }) {
   return <I size={size} strokeWidth={1.65} />;
 }
 export function Art({ p }: { p: Product }) {
-  return ['gpu', 'cpu', 'ram', 'ssd', 'monitor', 'cooler'].includes(p.cat) ? (
+  return ['gpu', 'cpu', 'ram', 'ssd', 'monitor', 'cooler','board','mouse','keyboard','headset','box','cam','psu'].includes(p.cat) ? (
     <img alt="" src={'/' + p.cat + '.webp'} loading="lazy" className="art" />
   ) : (
     <Icon cat={p.cat} size={72} />
