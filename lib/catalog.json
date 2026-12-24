@@ -1,0 +1,330 @@
+[
+  {
+    "id": "56nsn8mddxbo",
+    "cat": "gpu",
+    "brand": "Galax",
+    "model": "GeForce RTX 5060",
+    "variant": "1-Click OC V2",
+    "sku": "56NSN8MDDXBO",
+    "spec": {
+      "Memória": "8 GB GDDR7",
+      "Barramento": "128 bits"
+    },
+    "condition": "Novo",
+    "warranty": 12,
+    "offers": [
+      {
+        "id": "pichau-56nsn8mddxbo",
+        "store": "Pichau",
+        "url": "https://www.pichau.com.br/placa-de-video-galax-geforce-rtx-5060-1-click-oc-v2-8gb-gddr7-128-bit-56nsn8mddxbo",
+        "points": [
+          {
+            "at": "2026-12-24T19:22:00Z",
+            "pix": 249999,
+            "card": 294117,
+            "part": 24510,
+            "months": 12,
+            "stock": "unknown"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "100-100001015box-br",
+    "cat": "cpu",
+    "brand": "AMD",
+    "model": "Ryzen 5 7600",
+    "variant": "BOX",
+    "sku": "100-100001015BOX-BR",
+    "spec": {
+      "Socket": "AM5",
+      "Núcleos": 6,
+      "Threads": 12,
+      "Turbo": "5,1 GHz"
+    },
+    "condition": "Novo",
+    "warranty": 12,
+    "offers": [
+      {
+        "id": "pichau-100-100001015box-br",
+        "store": "Pichau",
+        "url": "https://www.pichau.com.br/processador-amd-ryzen-5-7600-6-core-12-threads-3-8ghz-5-1ghz-turbo-cache-38mb-am5-100-100001015box-br",
+        "points": [
+          {
+            "at": "2026-12-24T19:22:00Z",
+            "pix": 99999,
+            "card": 117646,
+            "part": 9804,
+            "months": 12,
+            "stock": "unknown"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ks3200d4p13516g",
+    "cat": "ram",
+    "brand": "KingSpec",
+    "model": "DDR4 16 GB",
+    "variant": "3200 MHz",
+    "sku": "KS3200D4P13516G",
+    "spec": {
+      "RAM": "DDR4",
+      "GB": 16,
+      "Kit": "1 × 16 GB",
+      "Frequência": "3200 MHz"
+    },
+    "condition": "Novo",
+    "warranty": 12,
+    "offers": [
+      {
+        "id": "pichau-ks3200d4p13516g",
+        "store": "Pichau",
+        "url": "https://www.pichau.com.br/memoria-kingspec-16gb-1x16gb-ddr4-3200mhz-preta-ks3200d4p13516g",
+        "points": [
+          {
+            "at": "2026-12-24T19:22:00Z",
+            "pix": 24999,
+            "card": 29411,
+            "part": 2451,
+            "months": 12,
+            "stock": "unknown"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "snv3s-1000g",
+    "cat": "ssd",
+    "brand": "Kingston",
+    "model": "NV3",
+    "variant": "1 TB",
+    "sku": "SNV3S-1000G",
+    "spec": {
+      "Capacidade": "1 TB",
+      "Formato": "M.2 2280",
+      "Protocolo": "NVMe",
+      "Leitura": "6.000 MB/s",
+      "Gravação": "4.000 MB/s"
+    },
+    "condition": "Novo",
+    "warranty": 12,
+    "offers": [
+      {
+        "id": "pichau-snv3s-1000g",
+        "store": "Pichau",
+        "url": "https://www.pichau.com.br/ssd-kingston-nv3-1tb-m-2-2280-pcie-nvme-leitura-6000mb-s-gravacao-4000mb-s-snv3s-1000g",
+        "points": [
+          {
+            "at": "2026-12-24T19:22:00Z",
+            "pix": 114999,
+            "card": 135293,
+            "part": 11274,
+            "months": 12,
+            "stock": "unknown"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tgt-altpro24-bl02",
+    "cat": "monitor",
+    "brand": "TGT",
+    "model": "Altay Pro",
+    "variant": "24″",
+    "sku": "TGT-ALTPRO24-BL02",
+    "spec": {
+      "Resolução": "Full HD",
+      "Painel": "IPS",
+      "Tamanho": "24″",
+      "Hz": 180,
+      "Conexão": "HDMI / DP"
+    },
+    "condition": "Novo",
+    "warranty": 12,
+    "offers": [
+      {
+        "id": "pichau-tgt-altpro24-bl02",
+        "store": "Pichau",
+        "url": "https://www.pichau.com.br/monitor-gamer-tgt-altay-pro-24-pol-ips-fhd-1ms-180hz-hdmi-dp-tgt-altpro24-bl02",
+        "points": [
+          {
+            "at": "2026-12-24T19:22:00Z",
+            "pix": 55999,
+            "card": 65881,
+            "part": 5490,
+            "months": 12,
+            "stock": "unknown"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "90-ga41zz-00uanf",
+    "cat": "gpu",
+    "brand": "ASRock",
+    "model": "Radeon RX 7600",
+    "variant": "Challenger OC",
+    "sku": "90-GA41ZZ-00UANF",
+    "spec": {
+      "Memória": "8 GB GDDR6",
+      "Barramento": "128 bits"
+    },
+    "condition": "Novo",
+    "warranty": 12,
+    "offers": [
+      {
+        "id": "pichau-90-ga41zz-00uanf",
+        "store": "Pichau",
+        "url": "https://www.pichau.com.br/placa-de-video-asrock-radeon-rx-7600-challenger-oc-8gb-gddr6-128-bit-90-ga41zz-00uanf",
+        "points": [
+          {
+            "at": "2026-12-24T19:22:00Z",
+            "pix": 289999,
+            "card": 341175,
+            "part": 28431,
+            "months": 12,
+            "stock": "unknown"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "100-100000927box",
+    "cat": "cpu",
+    "brand": "AMD",
+    "model": "Ryzen 5 5600",
+    "variant": "BOX",
+    "sku": "100-100000927BOX",
+    "spec": {
+      "Socket": "AM4",
+      "Núcleos": 6,
+      "Threads": 12,
+      "Turbo": "4,4 GHz"
+    },
+    "condition": "Novo",
+    "warranty": 12,
+    "offers": [
+      {
+        "id": "pichau-100-100000927box",
+        "store": "Pichau",
+        "url": "https://www.pichau.com.br/processador-amd-ryzen-5-5600-6-core-12-threads-3-5ghz-4-4ghz-turbo-cache-35mb-am4-100-100000927box",
+        "points": [
+          {
+            "at": "2026-12-24T19:22:00Z",
+            "pix": 119999,
+            "card": 141175,
+            "part": 11765,
+            "months": 12,
+            "stock": "unknown"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kvr32n22s8-16",
+    "cat": "ram",
+    "brand": "Kingston",
+    "model": "DDR4 16 GB",
+    "variant": "3200 MHz C22",
+    "sku": "KVR32N22S8-16",
+    "spec": {
+      "RAM": "DDR4",
+      "GB": 16,
+      "Kit": "1 × 16 GB",
+      "Frequência": "3200 MHz",
+      "Latência": "C22"
+    },
+    "condition": "Novo",
+    "warranty": 12,
+    "offers": [
+      {
+        "id": "pichau-kvr32n22s8-16",
+        "store": "Pichau",
+        "url": "https://www.pichau.com.br/memoria-kingston-16gb-1x16gb-ddr4-3200mhz-c22-kvr32n22s8-16",
+        "points": [
+          {
+            "at": "2026-12-24T19:22:00Z",
+            "pix": 33999,
+            "card": 39999,
+            "part": 3333,
+            "months": 12,
+            "stock": "unknown"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mcr-vkz3hs-bl01",
+    "cat": "monitor",
+    "brand": "Mancer",
+    "model": "Valak Z3HS",
+    "variant": "23,8″",
+    "sku": "MCR-VKZ3HS-BL01",
+    "spec": {
+      "Resolução": "QHD",
+      "Painel": "IPS",
+      "Tamanho": "23,8″",
+      "Hz": 180,
+      "Conexão": "HDMI / DP"
+    },
+    "condition": "Novo",
+    "warranty": 12,
+    "offers": [
+      {
+        "id": "pichau-mcr-vkz3hs-bl01",
+        "store": "Pichau",
+        "url": "https://www.pichau.com.br/monitor-gamer-mancer-valak-z3hs-23-8-pol-ips-2k-qhd-1ms-180hz-hdmi-dp-mcr-vkz3hs-bl01",
+        "points": [
+          {
+            "at": "2026-12-24T19:22:00Z",
+            "pix": 77999,
+            "card": 91764,
+            "part": 7647,
+            "months": 12,
+            "stock": "unknown"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "h2002d-silver",
+    "cat": "headset",
+    "brand": "Havit",
+    "model": "H2002D",
+    "variant": "Silver",
+    "sku": "H2002D-SILVER",
+    "spec": {
+      "Driver": "53 mm",
+      "Conexão": "P3 3,5 mm"
+    },
+    "condition": "Novo",
+    "warranty": 12,
+    "offers": [
+      {
+        "id": "pichau-h2002d-silver",
+        "store": "Pichau",
+        "url": "https://www.pichau.com.br/headset-gamer-havit-h2002d-silver-drivers-53mm-p3-3-5mm-preto-cinza-h2002d-silver",
+        "points": [
+          {
+            "at": "2026-12-24T19:22:00Z",
+            "pix": 19999,
+            "card": 23528,
+            "part": 1961,
+            "months": 12,
+            "stock": "unknown"
+          }
+        ]
+      }
+    ]
+  }
+]
