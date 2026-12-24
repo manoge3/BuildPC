@@ -1,4 +1,5 @@
 'use client';
+import type { SyncInfo } from '../lib/catalog-client';
 import { createContext, useContext } from 'react';
 import {
   Cpu,
@@ -22,6 +23,7 @@ export type Context = {
   s: State;
   list: List;
   ps: Product[];
+  catalog: SyncInfo;
   demo: boolean;
   r: Route;
   go: (p: string, args?: Route, replace?: boolean) => void;
@@ -53,7 +55,21 @@ export function Icon({ cat, size = 21 }: { cat: string; size?: number }) {
   return <I size={size} strokeWidth={1.65} />;
 }
 export function Art({ p }: { p: Product }) {
-  return ['gpu', 'cpu', 'ram', 'ssd', 'monitor', 'cooler','board','mouse','keyboard','headset','box','cam','psu'].includes(p.cat) ? (
+  return [
+    'gpu',
+    'cpu',
+    'ram',
+    'ssd',
+    'monitor',
+    'cooler',
+    'board',
+    'mouse',
+    'keyboard',
+    'headset',
+    'box',
+    'cam',
+    'psu',
+  ].includes(p.cat) ? (
     <img alt="" src={'/' + p.cat + '.webp'} loading="lazy" className="art" />
   ) : (
     <Icon cat={p.cat} size={72} />

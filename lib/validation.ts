@@ -8,7 +8,7 @@ const id = z
 const cents = z.int().min(0).max(999999999);
 const date = z.iso.datetime({ offset: true });
 const url = z.url({ protocol: /^https$/ }).refine((s) => !new URL(s).username && !new URL(s).password);
-const point = z
+export const point = z
   .strictObject({
     at: date.refine((d) => Date.parse(d) <= Date.now() + 60000),
     pix: cents.positive().optional(),
@@ -97,6 +97,7 @@ const snap = z.record(
   z.object({
     qty: z.int(),
     price: cents.optional(),
+    observed: date.optional(),
     stock: z.boolean().optional(),
     offer: id.optional(),
     pay: z.enum(['pix', 'card']).optional(),
@@ -118,7 +119,22 @@ export const state = z
       .min(1)
       .max(100),
     prior: z.record(id, snap),
-    alerts: z.array(z.object({ key: z.string(), msg: z.string(), at: date, id, list: id })).max(300),
+    alerts: z
+      .array(
+        z.object({
+          key: z.string(),
+          msg: z.string(),
+          at: date,
+          id,
+          list: id,
+          reason: label.optional(),
+          amount: cents.optional(),
+          was: cents.optional(),
+          store: label.optional(),
+          pay: z.enum(['pix', 'card']).optional(),
+        }),
+      )
+      .max(300),
   })
   .refine(
     (s) =>

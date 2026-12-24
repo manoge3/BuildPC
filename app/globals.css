@@ -1598,3 +1598,377 @@ select {
 .callout p {
   margin-top: 4px;
 }
+
+/* Acompanhamento de preços */
+.monitorHead,
+.checkbar,
+.watchSummary,
+.watchProduct {
+  display: flex;
+  gap: 22px;
+  align-items: center;
+}
+.monitorHead,
+.checkbar {
+  justify-content: space-between;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  padding: 25px 28px;
+  border-radius: 16px;
+}
+.monitorHead {
+  background: linear-gradient(110deg, #112520, #121b22 66%);
+  margin-top: 28px;
+  border-radius: 16px 16px 0 0;
+  border-bottom: 0;
+}
+.monitorHead h2 {
+  margin: 10px 0 6px;
+}
+.monitorHead p {
+  font-size: 14px;
+  max-width: 570px;
+}
+.checkbar {
+  font-size: 14px;
+  gap: 18px;
+}
+.monitorHead + .checkbar {
+  border-radius: 0 0 16px 16px;
+}
+.checkbar small {
+  display: block;
+  margin-top: 5px;
+}
+.checkbar .btn {
+  flex: none;
+}
+.watchSummary {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  min-width: 320px;
+  gap: 0;
+  text-align: center;
+}
+.watchSummary div {
+  border-left: 1px solid #35444a;
+  padding: 8px 14px;
+}
+.watchSummary strong,
+.watch .split strong {
+  font: 720 28px var(--display);
+  letter-spacing: -0.04em;
+  display: block;
+}
+.watchSummary div:first-child strong {
+  color: var(--mint);
+}
+.watchgrid {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
+  margin-top: 20px;
+}
+.watch {
+  max-width: 600px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 22px;
+}
+.watch .split strong {
+  font-size: 21px;
+}
+.watchProduct {
+  text-align: left;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+  gap: 16px;
+}
+.watchProduct .art {
+  width: 86px;
+  height: 60px;
+  flex: none;
+}
+.watchProduct h3 {
+  margin-top: 5px;
+}
+.watch p {
+  font-size: 14px;
+}
+.watch > .split:last-child {
+  margin-top: auto;
+}
+.watch .split {
+  gap: 8px;
+}
+.watch progress {
+  display: block;
+  margin-bottom: 7px;
+}
+.eventBody {
+  flex: 1;
+  gap: 15px;
+  min-width: 0;
+}
+.eventBody strong {
+  display: block;
+  margin: 5px 0;
+}
+.eventIcon {
+  display: grid;
+  place-items: center;
+  width: 43px;
+  height: 43px;
+  flex: none;
+  color: var(--mint);
+  background: #193730;
+  border-radius: 50%;
+}
+.eventBody s {
+  color: var(--muted);
+  margin-right: 7px;
+}
+.spin {
+  animation: spin 0.84s linear infinite;
+}
+@keyframes spin {
+  to {
+    rotate: 360deg;
+  }
+}
+@media (max-width: 840px) {
+  .monitorHead,
+  .checkbar {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 19px;
+    gap: 17px;
+  }
+  .watchSummary {
+    min-width: 0;
+  }
+  .watchSummary div {
+    padding: 5px;
+  }
+  .watchSummary div:first-child {
+    border-left: none;
+  }
+  .watchSummary strong {
+    font-size: 23px;
+  }
+  .watchSummary small {
+    font-size: 12px;
+  }
+  .watch {
+    padding: 17px;
+  }
+  .watch .split strong {
+    font-size: 18px;
+  }
+  .eventIcon {
+    display: none;
+  }
+  .eventBody {
+    font-size: 14px;
+  }
+  .line.event {
+    gap: 6px;
+  }
+  .watchProduct .art {
+    width: 68px;
+  }
+}
+.marketgrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 18px;
+}
+.marketItem {
+  text-align: left;
+  padding: 22px;
+}
+.marketItem .watchProduct {
+  margin-bottom: 12px;
+}
+.marketItem .watchProduct > svg {
+  margin-left: auto;
+  color: var(--mint);
+  flex: none;
+}
+.marketItem:hover {
+  border-color: #487568;
+}
+.market .note {
+  margin-top: 8px;
+}
+.shopPrice {
+  padding-block: 7px;
+}
+.shopPrice strong {
+  font: 710 19px var(--display);
+  letter-spacing: -0.04em;
+}
+.marketFoot {
+  color: #b1bfcc;
+  font-size: 13px;
+  margin-top: 12px;
+  padding-top: 15px;
+  border-top: 1px solid var(--line);
+}
+.sourceRow {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr 1fr 1fr 1fr;
+  align-items: center;
+  gap: 15px;
+  padding: 15px 0;
+}
+.sourceRow + .sourceRow {
+  border-top: 1px solid var(--line);
+}
+.sourceRow > div {
+  font-size: 14px;
+  color: var(--muted);
+}
+.sourceRow b,
+.sourceRow h3 {
+  color: var(--white);
+}
+.targetform label {
+  min-width: 0;
+  flex: 1 1 145px;
+}
+.targetform .btn {
+  min-height: 46px;
+}
+@media (max-width: 840px) {
+  .marketgrid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .marketItem {
+    padding: 16px;
+  }
+  .sourceRow {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .sourceRow > div:first-child {
+    grid-column: 1/-1;
+  }
+  .shopPrice strong {
+    font-size: 17px;
+  }
+  .market .split {
+    gap: 8px;
+  }
+  .targetform label {
+    flex: 1 1 140px;
+  }
+  .targetform .btn {
+    flex: 1 1 160px;
+  }
+}
+p a.mint,
+.panel a.mint {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+progress {
+  border: 0;
+  border-radius: 6px;
+  background: #303c48;
+  appearance: none;
+  overflow: hidden;
+  height: 7px;
+}
+progress::-webkit-progress-bar {
+  background: #303c48;
+}
+progress::-webkit-progress-value {
+  background: var(--mint);
+  border-radius: 6px;
+}
+progress::-moz-progress-bar {
+  background: var(--mint);
+  border-radius: 6px;
+}
+.inbox .watch:only-child {
+  max-width: none;
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1.2fr;
+  align-items: center;
+  column-gap: 5%;
+}
+.inbox .watch:only-child .watchProduct {
+  border: 0;
+  padding: 0;
+}
+.inbox .watch:only-child > small {
+  grid-row: 2;
+  grid-column: 1/3;
+}
+.inbox .watch:only-child > .split:last-child {
+  grid-row: 2;
+  grid-column: 3;
+}
+@media (max-width: 980px) {
+  .inbox .watch:only-child {
+    display: flex;
+    align-items: stretch;
+  }
+  .inbox .watch:only-child .watchProduct {
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--line);
+  }
+}
+@media (max-width: 680px) {
+  .inbox > .split:first-child .btn {
+    display: none;
+  }
+  .inbox h1 {
+    font-size: 28px;
+  }
+  .monitorHead {
+    margin-top: 18px;
+    gap: 12px;
+    padding: 16px;
+  }
+  .monitorHead h2 {
+    font-size: 20px;
+    margin: 0;
+  }
+  .monitorHead > div:first-child > span,
+  .monitorHead > div:first-child > p {
+    display: none;
+  }
+  .monitorHead + .checkbar {
+    padding: 13px 16px;
+    gap: 12px;
+  }
+  .watchSummary div {
+    padding: 0 4px;
+  }
+  .watchSummary strong {
+    font-size: 20px;
+  }
+  .watchSummary small {
+    font-size: 11px;
+  }
+  .inbox section {
+    margin-top: 24px;
+  }
+  .inbox section h2 {
+    font-size: 20px;
+  }
+  .watchgrid {
+    margin-top: 14px;
+  }
+  .watch {
+    gap: 13px;
+  }
+  .checkbar small {
+    font-size: 12px;
+  }
+}

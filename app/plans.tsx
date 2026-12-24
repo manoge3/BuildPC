@@ -77,7 +77,8 @@ function Row({ p, i }: { p: Product; i: Item }) {
           <div>
             <h3>{title(p)}</h3>
             <small>
-              {categories[p.cat]} · {i.pay === 'card' ? 'Cartão' : 'Pix'} · {brl(price)} por unidade
+              {categories[p.cat]} · {p.offers.find((o) => o.id === i.offer)?.store ?? 'Menor preço'} ·{' '}
+              {i.pay === 'card' ? 'Cartão' : 'Pix'} · {brl(price)} por unidade
             </small>
           </div>
         </button>

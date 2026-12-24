@@ -35,6 +35,8 @@ import {
   type Product,
   type Pay,
 } from '../lib/core';
+import { Market, Coverage, crossShop } from './market';
+import { Refresh } from './inbox';
 import { usePC, Art, Icon, Head, toCents, Stat } from './context';
 function SearchBar({ inline = false }: { inline?: boolean }) {
   const { ps, r, go } = usePC();
@@ -195,7 +197,13 @@ function drops(ps: Product[], n: number) {
         x.h.k >= 7 &&
         x.h.variation! < 0 &&
         x.h.valid.at(-1)?.date === day(new Date().toISOString()) &&
-        x.p.offers.some((o) => latest(o).stock === 'in'),
+        x.p.offers.some(
+          (o) =>
+            latest(o).stock === 'in' &&
+            day(latest(o).at) === day(new Date().toISOString()) &&
+            latest(o).pix === x.h.valid.at(-1)?.n &&
+            quote(x.p) === latest(o).pix,
+        ),
     )
     .sort((a, b) => a.h.variation! - b.h.variation!);
 }
@@ -336,6 +344,7 @@ export function Home({ previous, offline }: { previous: State; offline: boolean 
           </p>
         )}
       </section>
+      <Market compact />
       <div className="paths">
         {[
           ['radar', 'Radar de mercado', 'Veja o que mudou nos últimos dias.'],
@@ -360,6 +369,7 @@ export function Explore() {
   const rows = ps.filter(
     (p) =>
       (!foreign || p.offers.some((o) => o.foreign)) &&
+      (!r.multi || crossShop(p, 'pix').byStore.size > 1) &&
       (!r.cat || p.cat === r.cat) &&
       (!r.q || search(p, r.q)) &&
       (!r.max || (quote(p) ?? Infinity) <= Number(r.max) * 100) &&
@@ -436,6 +446,14 @@ export function Explore() {
         <p>
           {rows.length} resultados · {foreign ? 'Consulte o total entregue na oferta' : 'Pix sem frete'}
         </p>
+        <label className="check">
+          <input
+            type="checkbox"
+            checked={!!r.multi}
+            onChange={(e) => filter('multi', e.target.checked ? '1' : '')}
+          />
+          Preço em mais de uma loja
+        </label>
         <button className="link" onClick={() => go(r.p)}>
           Limpar filtros
         </button>
@@ -614,13 +632,18 @@ export function Chart({ p, pay, setPay }: { p: Product; pay: Pay; setPay: (s: Pa
   );
 }
 export function Detail({ p }: { p: Product }) {
-  const { ps, list, save, toggle, compare, demo } = usePC(),
-    [pay, setPay] = useState<Pay>('pix'),
+  const { ps, list, save, toggle, compare, demo, go } = usePC(),
+    [pay, setPay] = useState<Pay>(list.items.find((i) => i.id === p.id)?.pay ?? 'pix'),
     [cep, setCep] = useState(''),
     [coupon, code] = useState('');
   const item = list.items.find((i) => i.id === p.id),
     price = quote(p, undefined, pay),
+    savedQuote = quote(p, item?.offer, item?.pay),
+    selectedStore = p.offers.find((o) => o.id === item?.offer)?.store,
     active = compare.some((x) => x.id === p.id);
+  useEffect(() => {
+    if (item?.pay) setPay(item.pay);
+  }, [item?.pay]);
   const offers = ranked(p.offers, pay, cep, coupon),
     prices = offers.flatMap((r) => r.price ?? []),
     alt = ps.filter((x) => x.cat === p.cat && x.id !== p.id && x.condition === p.condition);
@@ -646,11 +669,13 @@ export function Detail({ p }: { p: Product }) {
           <div>
             <small>Menor preço observado · {pay === 'pix' ? 'Pix' : 'cartão'} · sem frete</small>
             <h2 className="mint">{brl(price)}</h2>
-            {item?.target && price != null ? (
+            {item?.target && savedQuote != null ? (
               <p>
-                {price <= item.target
+                {selectedStore ? selectedStore + ' · ' : ''}
+                {item.pay === 'card' ? 'Cartão' : 'Pix'} ·{' '}
+                {savedQuote <= item.target
                   ? 'Atingiu sua meta de ' + brl(item.target)
-                  : brl(price - item.target) + ' acima da meta'}
+                  : brl(savedQuote - item.target) + ' acima da meta'}
               </p>
             ) : null}
           </div>
@@ -665,13 +690,44 @@ export function Detail({ p }: { p: Product }) {
             </button>
           </div>
           <form
-            className="actions"
+            className="actions targetform"
             onSubmit={(e) => {
               e.preventDefault();
               const f = new FormData(e.currentTarget);
-              save(p, { watch: true, paused: false, target: toCents(String(f.get('target'))), pay });
+              save(p, {
+                watch: true,
+                paused: false,
+                target: toCents(String(f.get('target'))),
+                pay,
+                offer: String(f.get('offer') ?? '') || undefined,
+              });
             }}
           >
+            {p.offers.length > 1 && (
+              <label>
+                Loja acompanhada
+                <select key={item?.offer ?? '*'} name="offer" defaultValue={item?.offer ?? ''}>
+                  <option value="">Menor preço entre lojas</option>
+                  {p.offers.map((o) => (
+                    <option key={o.id} value={o.id}>
+                      {o.store}
+                      {latest(o).stock === 'out' ? ' · Esgotado' : ''}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            )}
+            <label>
+              Pagamento da meta
+              <select
+                aria-label="Pagamento da meta"
+                value={pay}
+                onChange={(e) => setPay(e.target.value as Pay)}
+              >
+                <option value="pix">Pix</option>
+                <option value="card">Cartão</option>
+              </select>
+            </label>
             <label>
               Meta por unidade (R$){' '}
               <input
@@ -679,10 +735,9 @@ export function Detail({ p }: { p: Product }) {
                 min=".01"
                 step=".01"
                 inputMode="decimal"
-                required
                 name="target"
                 defaultValue={item?.target ? item.target / 100 : ''}
-                placeholder="Valor desejado"
+                placeholder="Opcional"
               />
             </label>
             <button className="btn">
@@ -691,8 +746,14 @@ export function Detail({ p }: { p: Product }) {
             </button>
           </form>
           <small>
-            Alerta interno ao retornar. Base em {pay === 'pix' ? 'Pix' : 'cartão'}, sem frete nem cupom.
+            Sem meta, acompanhe quedas e reposições. Pagamento em {pay === 'pix' ? 'Pix' : 'cartão'}, sem
+            frete nem cupom.
           </small>
+          {item?.watch && (
+            <button className="link" onClick={() => go('alertas')}>
+              Ver meus alertas <ArrowRight size={16} />
+            </button>
+          )}
         </div>
       </div>
       <Chart p={p} pay={pay} setPay={setPay} />
@@ -835,6 +896,9 @@ export function Compare() {
         Produto: title(p),
         'Pix sem frete': brl(quote(p)),
         Condição: p.condition,
+        'Código de fabricante': p.sku,
+        Lojas: [...new Set(p.offers.map((o) => o.store))].join(', '),
+        'Total no cartão': brl(quote(p, undefined, 'card')),
         Garantia: p.warranty != null ? p.warranty + ' meses' : '—',
         ...p.spec,
       }) as Record<string, string | number>,
@@ -954,8 +1018,17 @@ export function Radar() {
     <>
       <Head
         title="Radar de mercado"
-        sub="Quedas entre a primeira e a última observação do período. Exigimos ao menos sete dias de dados e estoque confirmado hoje."
+        sub="Veja a diferença entre lojas, a cobertura das consultas e as mudanças de preço."
       />
+      <Refresh />
+      <Market />
+      <section>
+        <h2>Quedas de preço</h2>
+        <p className="note mb-4">
+          Comparamos a primeira e a última observação do período. Exigimos ao menos sete dias com dados e
+          estoque confirmado hoje.
+        </p>
+      </section>
       <div className="seg">
         {[30, 90, 180, 365].map((n) => (
           <button key={n} onClick={() => set(n)} aria-pressed={days === n}>
@@ -1007,6 +1080,7 @@ export function Radar() {
           );
         })}
       </section>
+      <Coverage />
       <section>
         <h2>Eventos e lançamentos</h2>
         <p className="note">Nenhuma data confirmada no catálogo. Não há comparação pré-evento disponível.</p>

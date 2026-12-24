@@ -194,9 +194,20 @@ export type Item = {
 export type List = { id: string; name: string; budget?: number; saved?: number; items: Item[] };
 export type Snapshot = Record<
   string,
-  { qty: number; price?: number; stock?: boolean; offer?: string; pay?: Pay }
+  { qty: number; price?: number; stock?: boolean; offer?: string; pay?: Pay; observed?: string }
 >;
-export type Notice = { key: string; msg: string; at: string; id: string; list: string };
+export type Notice = {
+  key: string;
+  msg: string;
+  at: string;
+  id: string;
+  list: string;
+  reason?: string;
+  was?: number;
+  amount?: number;
+  store?: string;
+  pay?: Pay;
+};
 export type State = { lists: List[]; active: string; prior: Record<string, Snapshot>; alerts: Notice[] };
 export function initial(): State {
   return {
@@ -214,6 +225,7 @@ export function snapshot(list: List, ps: Product[]): Snapshot {
     out[i.id] = {
       qty: i.qty,
       price: quote(p, i.offer, i.pay),
+      observed: os.map((o) => latest(o).at).sort((x, y) => Date.parse(y) - Date.parse(x))[0],
       offer: i.offer,
       pay: i.pay,
       stock: os.some((o) => latest(o).stock === 'in')
@@ -270,38 +282,99 @@ export function totals(list: List, ps: Product[]) {
     unpaid,
   };
 }
+// Each time stamp is a single observation across the eligible stores.
+// Carry forward the most recent observation per offer, not a product-wide low.
+export function transitions(l: List, i: Item, a: Snapshot[string], p: Product): Notice[] {
+  const os = p.offers.filter((o) => !i.offer || o.id === i.offer);
+  const pay = i.pay ?? 'pix';
+  const seen = a.observed ? Date.parse(a.observed) : undefined;
+  const changes = new Map<number, { o: Offer; v: Point }[]>();
+  const present = new Map<string, { o: Offer; v: Point }>();
+  const alerts: Notice[] = [];
+  const end = Math.max(...os.map((o) => Date.parse(latest(o).at)));
+  if (!os.length || (seen != null && end < seen)) return alerts;
+  for (const o of os) {
+    for (const v of o.points) {
+      const time = Date.parse(v.at);
+      if (seen == null ? time < end : time <= seen) present.set(o.id, { o, v });
+      else {
+        if (!changes.has(time)) changes.set(time, []);
+        changes.get(time)!.push({ o, v });
+      }
+    }
+  }
+  // Compatibility with saved snapshots from the first release.
+  if (!changes.size && seen === end) changes.set(end, []);
+  let before = a.price,
+    available = a.stock;
+  for (const [time, rows] of [...changes].sort((x, y) => x[0] - y[0])) {
+    for (const row of rows) present.set(row.o.id, row);
+    const offers = [...present.values()];
+    const pick = offers
+      .filter((r) => r.v.stock !== 'out' && r.v[pay] != null)
+      .sort((x, y) => x.v[pay]! - y.v[pay]!)[0];
+    const price = pick?.v[pay];
+    const stock = offers.some((x) => x.v.stock === 'in')
+      ? true
+      : offers.every((x) => x.v.stock === 'out')
+        ? false
+        : undefined;
+    const at = new Date(time).toISOString();
+    const reason =
+      price != null && i.target && price <= i.target && (before == null || before > i.target)
+        ? 'Meta atingida'
+        : available === false && stock === true
+          ? 'Voltou ao estoque'
+          : before && price != null && price * 100 <= before * (100 - (i.drop ?? 5))
+            ? 'Queda de preço'
+            : '';
+    if (reason) {
+      const vendor = reason === 'Voltou ao estoque' ? offers.find((x) => x.v.stock === 'in') : pick;
+      const amount = vendor?.v[pay];
+      const msg = reason + ' · ' + title(p) + (amount != null ? ' por ' + brl(amount) : '');
+      alerts.push({
+        key: [l.id, i.id, i.offer ?? '*', pay, time, reason].join(':'),
+        id: i.id,
+        list: l.id,
+        msg,
+        at,
+        was: before,
+        amount,
+        reason,
+        store: vendor?.o.store,
+        pay,
+      });
+    }
+    before = price;
+    available = stock;
+  }
+  return alerts;
+}
 export function reconcile(s: State, ps: Product[]): State {
-  const alerts = [...s.alerts],
-    prior = { ...s.prior };
+  const alerts = new Map(s.alerts.map((a) => [a.key, a]));
+  const prior: State['prior'] = {};
+  const index = new Map(ps.map((p) => [p.id, p]));
   for (const l of s.lists) {
     const cur = snapshot(l, ps);
     for (const i of l.items) {
       const a = s.prior[l.id]?.[i.id],
         b = cur[i.id],
-        p = ps.find((p) => p.id === i.id);
-      if (!p || !a || !i.watch || i.paused || b.price == null || a.offer !== b.offer || a.pay !== b.pay)
+        p = index.get(i.id);
+      if (!a || a.offer !== b.offer || (a.pay ?? 'pix') !== (b.pay ?? 'pix')) continue;
+      if (!p || !b.observed || (a.observed && Date.parse(b.observed) < Date.parse(a.observed))) {
+        cur[i.id] = { ...a, qty: i.qty };
         continue;
-      const msg =
-        i.target && b.price <= i.target && (a.price == null || a.price > i.target)
-          ? 'Meta atingida'
-          : a.stock === false && b.stock
-            ? 'Voltou ao estoque'
-            : a.price && b.price <= a.price * (1 - (i.drop ?? 5) / 100)
-              ? 'Queda de preço'
-              : '';
-      const key = [l.id, i.id, updated([p]), msg].join(':');
-      if (msg && !alerts.some((a) => a.key === key))
-        alerts.unshift({
-          key,
-          id: i.id,
-          list: l.id,
-          msg: msg + ' · ' + title(p) + ' por ' + brl(b.price),
-          at: updated([p]),
-        });
+      }
+      if (!i.watch || i.paused || i.status !== 'Quero comprar') continue;
+      for (const notice of transitions(l, i, a, p)) alerts.set(notice.key, notice);
     }
     prior[l.id] = cur;
   }
-  return { ...s, alerts: alerts.slice(0, 100), prior };
+  return {
+    ...s,
+    alerts: [...alerts.values()].sort((a, b) => Date.parse(b.at) - Date.parse(a.at)).slice(0, 100),
+    prior,
+  };
 }
 export function merge(remote: State, guest: State): State {
   const out = structuredClone(remote);
