@@ -6,11 +6,11 @@ O Radar e a central de alertas leem a API do próprio BuildPC. Uma verificação
 
 Uma pessoa pode escolher o menor preço entre lojas ou fixar um anúncio específico para a mesma variante. Preço à vista e cartão são acompanhados separadamente. A central exibe o valor observado, o objetivo e a diferença. Ao selecionar uma loja específica, essa cotação passa a ser a referência da lista. É possível deixar a meta em branco e acompanhar somente quedas ou reposições. A queda padrão é de 5% e pode ser alterada na lista.
 
-Para testar, abra [MSI B550M-A PRO](https://buildpc-wpzrhzled-gui-s-projects5.vercel.app/?p=produto&id=b550m-a-pro), selecione a forma de pagamento e a loja, salve uma meta e abra o sino. Acompanhar um valor já atingido mostra a situação atual. Uma notificação requer uma mudança a partir do acompanhamento.
+Para testar, abra [MSI B550M-A PRO](https://buildpc-80jadx91r-gui-s-projects5.vercel.app/?p=produto&id=b550m-a-pro), selecione a forma de pagamento e a loja, salve uma meta e abra o sino. Acompanhar um valor já atingido mostra a situação atual. Uma notificação requer uma mudança a partir do acompanhamento.
 
 ## Como a verificação funciona
 
-1. O servidor rejeita respostas da réplica que omitam uma oferta do catálogo validado ou retornem uma observação anterior à cópia publicada. As leituras de catálogo são validadas no servidor.
+1. A API lê o catálogo local validado durante a publicação. O navegador rejeita atualizações que omitam uma oferta ou façam o histórico retroceder.
 2. A aba ativa solicita o catálogo ao abrir, a cada cinco minutos, ao recuperar a conexão ou ao retomar o uso depois de pelo menos um minuto. A verificação manual é independente do intervalo. Com ETag igual, a API pode retornar HTTP 304 sem repetir o corpo. A camada de distribuição pode servir um resultado em cache por até 60 segundos.
 3. Uma falha durante a sessão mantém a última leitura boa. Uma abertura sem API recorre ao arquivo empacotado, assinalado como cópia salva. A cópia não cria avisos de redução. Não há garantia de abrir o aplicativo sem rede.
 4. Para cada alerta, a referência anterior inclui o horário da última observação, preço, oferta, forma de pagamento e disponibilidade. A lógica percorre as observações posteriores e calcula o menor preço elegível após cada instante. Lojas com o mesmo horário são processadas juntas.
@@ -38,10 +38,4 @@ Valide sem gravar com o comando abaixo.
 npm run import -- docs/observacoes.json --check
 ```
 
-Uma atualização autorizada pode ser importada no servidor removendo a opção --check. A API de agenda aceita apenas o formato incremental. O importador completo via linha de comando continua disponível para incluir novos produtos após revisão. Não atualize importados pelo adaptador incremental. Impostos, frete e câmbio precisam de revisão específica.
-
-## Infraestrutura pendente
-
-A tarefa GET /api/cron não foi agendada. O BuildPC precisa de uma URL de feed HTTPS autorizada, credencial do provedor caso exigida, credencial administrativa do Supabase somente no servidor e segredo próprio de agendamento. Nenhum segredo deve ser incluído no repositório. A tarefa exige o cabeçalho Authorization com Bearer e o valor de CRON_SECRET.
-
-O banco concede uma reserva por fonte a cada cinco minutos, inclusive após falha. Apenas service_role pode fazer a reserva. Esse limite não substitui a frequência autorizada pelo fornecedor. A função baixa até 5 MB sem seguir redirecionamentos, trata os códigos de limite do fornecedor e rejeita duplicatas conflitantes. O identificador de lote é calculado após ordenação e remoção de repetições. Preços originais permanecem em observations. Antes da ativação de qualquer agenda, verificar termos comerciais, credenciais, limites e uma coleta supervisionada. A prova automatizada usa dados isolados e não faz requisições a um fornecedor externo.
+Remova a opção --check para incorporar um lote revisado a lib/catalog.json na máquina de desenvolvimento. Revise as mudanças no Git, teste e publique outra prévia para distribuir a atualização. A aplicação publicada não aceita gravações de preços.

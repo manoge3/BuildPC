@@ -21,7 +21,6 @@ try {
     url: 'https://example.org/',
     points: [{ at: '2025-01-01T14:00:00Z', pix: 150000, stock: 'in' }],
   };
-  await p.route('**/api/sync', (r) => r.fulfill({ json: { user: null } }));
   await p.route('**/api/feed', (r) =>
     r.fulfill({
       json: [

@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from 'react';
 import {
   Bell,
-  UserRound,
+  HardDrive,
   House,
   Compass,
   Bookmark,
@@ -17,7 +17,6 @@ import {
 import {
   base,
   initial,
-  merge,
   reconcile,
   snapshot,
   updated,
@@ -31,6 +30,7 @@ import { C, Head, type Route } from './context';
 import { Home, Explore, Detail, Compare, Radar } from './shop';
 import { Plans, Lab, Guides } from './plans';
 import { readCatalog, type Revision } from '../lib/catalog-client';
+import { LocalData } from './local-data';
 import { Inbox } from './inbox';
 const nav = [
   ['inicio', 'Início', House],
@@ -44,7 +44,7 @@ const secondary = [
   ['ranking', 'Rankings'],
   ['guias', 'Guias'],
   ['importados', 'Importados'],
-  ['conta', 'Conta'],
+  ['dados', 'Dados locais'],
 ];
 const route = () => Object.fromEntries(new URLSearchParams(location.search));
 const key = 'buildpc-v1';
@@ -56,7 +56,6 @@ function read(k: string): State {
     return initial();
   }
 }
-type Session = { user: string; id: string; version: number; plan: State | null };
 export default function BuildPC({ initialRoute }: { initialRoute: Route }) {
   const [r, setR] = useState<Route>(initialRoute),
     [ps, setPS] = useState<Product[]>(base),
@@ -64,8 +63,7 @@ export default function BuildPC({ initialRoute }: { initialRoute: Route }) {
     [previous, prior] = useState<State>(initial),
     [compare, group] = useState<Product[]>([]),
     [toast, tell] = useState(''),
-    [session, login] = useState<Session>(),
-    [status, sync] = useState('Visitante'),
+    [issue, setIssue] = useState(''),
     [checked, checkedAt] = useState<string>(),
     [refreshing, spin] = useState(false),
     [offline, stale] = useState(false),
@@ -74,11 +72,7 @@ export default function BuildPC({ initialRoute }: { initialRoute: Route }) {
     updating = useRef(false),
     lastCheck = useRef(0);
   const timer = useRef(0),
-    busy = useRef(false),
-    version = useRef(0),
-    pending = useRef<State | null>(null),
-    cursor = useRef<State>(s),
-    saved = useRef<State>(s);
+    cursor = useRef<State>(s);
   const demo = r.demo === '1',
     page = r.p || 'inicio',
     list = s.lists.find((l) => l.id === s.active) ?? s.lists[0];
@@ -111,13 +105,9 @@ export default function BuildPC({ initialRoute }: { initialRoute: Route }) {
     const guest = read(isDemo ? key + '-demo' : key);
     async function load() {
       let products = base,
-        account: Session | undefined,
         failed = false;
       if (isDemo) products = (await import('../lib/demo')).demo();
       else {
-        const auth = fetch('/api/sync', { signal: AbortSignal.timeout(10000) })
-          .then(async (res) => (res.ok ? res.json() : null))
-          .catch(() => null);
         try {
           const result = await readCatalog();
           if (!alive) return;
@@ -129,28 +119,15 @@ export default function BuildPC({ initialRoute }: { initialRoute: Route }) {
           stale(true);
           failed = true;
         }
-        account = await auth;
-        if (!account) sync('Conta indisponível · modo local');
       }
       if (!alive) return;
-      const initialState = account?.user ? (account.plan ?? initial()) : guest;
-      if (account?.user) {
-        login(account);
-        version.current = account.version;
-        sync('Sincronizado');
-      }
+      const initialState = guest;
       setPS(products);
       prior(initialState);
       const current = failed ? initialState : reconcile(initialState, products);
       if (!initChanged.current) {
         cursor.current = current;
         set(current);
-        saved.current = initialState;
-      } else if (account?.user) {
-        notify('Alterações salvas como visitante. Mescle na Conta para importá-las.');
-        cursor.current = current;
-        set(current);
-        saved.current = initialState;
       }
       init(true);
     }
@@ -175,6 +152,7 @@ export default function BuildPC({ initialRoute }: { initialRoute: Route }) {
     addEventListener('keydown', keys);
     return () => {
       alive = false;
+      clearTimeout(timer.current);
       removeEventListener('popstate', back);
       removeEventListener('keydown', keys);
     };
@@ -227,7 +205,7 @@ export default function BuildPC({ initialRoute }: { initialRoute: Route }) {
     };
   }, [ready, demo]);
   useEffect(() => {
-    if (!ready || demo || session) return;
+    if (!ready || demo) return;
     function onStorage(e: StorageEvent) {
       if (e.key !== key || !e.newValue) return;
       const next = read(key);
@@ -238,54 +216,25 @@ export default function BuildPC({ initialRoute }: { initialRoute: Route }) {
     }
     addEventListener('storage', onStorage);
     return () => removeEventListener('storage', onStorage);
-  }, [ready, demo, session]);
+  }, [ready, demo]);
 
-  async function flush() {
-    if (busy.current || !session) return;
-    busy.current = true;
-    try {
-      while (pending.current) {
-        const plan: State = pending.current;
-        pending.current = null;
-        if (JSON.stringify(plan) === JSON.stringify(saved.current)) continue;
-        sync('Salvando…');
-        const res = await fetch('/api/sync', {
-          method: 'PUT',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ plan, id: session.id, version: version.current }),
-          keepalive: true,
-        });
-        if (!res.ok) throw Error();
-        version.current = (await res.json()).version;
-        saved.current = plan;
-        sync('Sincronizado');
-      }
-    } catch {
-      sync('Alterações não sincronizadas. Exporte uma cópia antes de sair.');
-    } finally {
-      busy.current = false;
-    }
-  }
   useEffect(() => {
     if (!ready) return;
-    if (session) {
-      pending.current = s;
-      void flush();
-    } else
-      try {
-        localStorage.setItem(demo ? key + '-demo' : key, JSON.stringify(s));
-      } catch {
-        sync('Armazenamento indisponível');
-        notify('Não foi possível salvar neste navegador.');
-      }
-  }, [ready, s, session, demo]);
+    try {
+      localStorage.setItem(demo ? key + '-demo' : key, JSON.stringify(s));
+      setIssue('');
+    } catch {
+      setIssue('Armazenamento indisponível. Exporte uma cópia antes de sair.');
+      notify('Não foi possível salvar neste navegador.');
+    }
+  }, [ready, s, demo]);
   function change(next: State) {
     initChanged.current = true;
     if (!ready && !demo) {
       try {
         localStorage.setItem(key, JSON.stringify(next));
       } catch {
-        sync('Falha ao salvar');
+        setIssue('Falha ao salvar');
       }
     }
     cursor.current = next;
@@ -329,42 +278,6 @@ export default function BuildPC({ initialRoute }: { initialRoute: Route }) {
     else group([...compare, p]);
   }
   const prod = ps.find((x) => x.id === r.id);
-  useEffect(() => {
-    if (!session) return;
-    const guard = (e: BeforeUnloadEvent) => {
-      if (busy.current || JSON.stringify(saved.current) !== JSON.stringify(cursor.current)) {
-        e.preventDefault();
-        e.returnValue = true;
-      }
-    };
-    addEventListener('beforeunload', guard);
-    return () => removeEventListener('beforeunload', guard);
-  }, [session]);
-  const account = async (action: string, form?: FormData) => {
-    sync('Processando…');
-    try {
-      const resp = await fetch('/api/auth', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ action, ...(form ? Object.fromEntries(form) : {}) }),
-      });
-      if (!resp.ok) {
-        sync(
-          resp.status === 429
-            ? 'Limite temporário. Aguarde antes de tentar de novo.'
-            : 'Não foi possível acessar. Confira os dados ou a confirmação do e-mail.',
-        );
-        return;
-      }
-      if ((await resp.json()).confirm) {
-        sync('Confira seu e-mail para confirmar a conta. Depois, entre aqui.');
-        return;
-      }
-      location.reload();
-    } catch {
-      sync('Falha de conexão. Tente novamente.');
-    }
-  };
   const activeNav = page === 'produto' ? 'explorar' : page;
   return (
     <C.Provider
@@ -412,9 +325,9 @@ export default function BuildPC({ initialRoute }: { initialRoute: Route }) {
               <Bell size={20} />
               {!!s.alerts.length && <i>{s.alerts.length}</i>}
             </button>
-            <button className="btn login" onClick={() => go('conta')}>
-              <UserRound size={17} />
-              {session ? 'Conta' : 'Entrar'}
+            <button className="btn device" aria-label="Dados locais" onClick={() => go('dados')}>
+              <HardDrive size={17} />
+              <span>Dados locais</span>
             </button>
           </div>
         </div>
@@ -461,82 +374,8 @@ export default function BuildPC({ initialRoute }: { initialRoute: Route }) {
           <Guides />
         ) : page === 'alertas' ? (
           <Inbox />
-        ) : page === 'conta' ? (
-          <>
-            <Head
-              title={session ? 'Sua conta' : 'Continuar no BuildPC'}
-              sub={
-                demo
-                  ? 'Sessão de demonstração isolada.'
-                  : session?.user ||
-                    'Como visitante, suas listas ficam neste navegador. A conta permite sincronizar entre dispositivos.'
-              }
-            />
-            <div className="panel compact stack">
-              <p aria-live="polite">{status}</p>
-              {!demo && !session && (
-                <form
-                  className="stack"
-                  onSubmit={(e) => {
-                    e.preventDefault();
-                    account(
-                      ((e.nativeEvent as SubmitEvent).submitter as HTMLButtonElement)?.value || 'login',
-                      new FormData(e.currentTarget),
-                    );
-                  }}
-                >
-                  <label>
-                    E-mail
-                    <input required type="email" name="email" autoComplete="email" />
-                  </label>
-                  <label>
-                    Senha · mínimo de 8 caracteres
-                    <input
-                      required
-                      type="password"
-                      minLength={8}
-                      maxLength={128}
-                      autoComplete="current-password"
-                      name="password"
-                    />
-                  </label>
-                  <button
-                    className="btn primary"
-                    disabled={!ready || status === 'Processando…'}
-                    value="login"
-                  >
-                    Entrar
-                  </button>
-                  <button className="btn" disabled={!ready || status === 'Processando…'} value="signup">
-                    Criar conta
-                  </button>
-                </form>
-              )}
-              {session && (
-                <>
-                  <button
-                    className="btn"
-                    onClick={() => {
-                      change(merge(s, read(key)));
-                      notify('Listas locais incorporadas. Confira Minha Lista.');
-                    }}
-                  >
-                    Mesclar listas de visitante
-                  </button>
-                  <button className="btn" disabled={status === 'Salvando…'} onClick={() => account('logout')}>
-                    Sair
-                  </button>
-                </>
-              )}
-              <a
-                className="btn"
-                href={'data:application/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(s))}
-                download="minhas-listas.json"
-              >
-                Exportar minhas listas
-              </a>
-            </div>
-          </>
+        ) : page === 'dados' ? (
+          <LocalData ready={ready} issue={issue} latest={() => cursor.current} />
         ) : (
           <Head title={ready ? 'Página indisponível' : 'Carregando…'} />
         )}
@@ -553,11 +392,7 @@ export default function BuildPC({ initialRoute }: { initialRoute: Route }) {
           </div>
           <p>
             BuildPC · Ilustrações de categorias. Confira preço, estoque e frete na loja.{' '}
-            {session
-              ? status
-              : demo
-                ? 'Dados fictícios locais.'
-                : 'Listas de visitante salvas no dispositivo.'}
+            {demo ? 'Dados fictícios locais.' : issue || 'Listas salvas neste navegador.'}
           </p>
         </div>
       </footer>

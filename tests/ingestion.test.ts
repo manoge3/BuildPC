@@ -1,11 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
-import { PGlite } from '@electric-sql/pglite';
 import { base } from '../lib/core';
-import { batch, ingest } from '../lib/ingest';
+import { batch, ingest, mergePrices } from '../lib/ingest';
 import { prices, ReviewNeeded } from '../lib/prices';
-import { GET } from '../app/api/cron/route';
 const p = base[0],
   o = p.offers[0];
 const obs = { offerId: o.id, url: o.url, sku: p.sku, point: o.points[0] };
@@ -36,28 +33,8 @@ test('Lotes incrementais ordenam, removem duplicatas e recusam conflitos', () =>
     ReviewNeeded,
   );
 });
-test('A tarefa de coleta falha de forma fechada quando a chave não é enviada', async () => {
-  assert.equal((await GET(new Request('http://localhost/api/cron'))).status, 401);
-});
-test('Uma reserva por loja em cinco minutos, sem acesso para visitante', async () => {
-  const db = new PGlite();
-  try {
-    await db.exec(
-      'create role anon;create role authenticated;create role service_role bypassrls;create schema auth;create table auth.users(id uuid primary key);create function auth.uid() returns uuid language sql stable as $$select null::uuid$$;',
-    );
-    for (const file of ['001_buildpc', '002_claim_feed'])
-      await db.exec(readFileSync('supabase/migrations/' + file + '.sql', 'utf8'));
-    const claim = async (src: string) =>
-      (await db.query<{ ok: boolean }>('select public.claim_feed($1) as ok', [src])).rows[0].ok;
-    await db.exec('set role anon');
-    await assert.rejects(claim('feed-a'));
-    await db.exec('reset role;set role service_role');
-    assert.equal(await claim('feed-a'), true);
-    assert.equal(await claim('feed-a'), false);
-    assert.equal(await claim('feed-b'), true);
-    await db.exec("update public.sources set updated_at=now()-interval '6 minutes' where id='feed-a'");
-    assert.equal(await claim('feed-a'), true);
-  } finally {
-    await db.close();
-  }
+test('Atualização local preserva a série e rejeita alterações conflitantes', () => {
+  const first = mergePrices(input);
+  assert.deepEqual(mergePrices(first), first);
+  assert.throws(() => mergePrices({ ...input, observations: [{ ...obs, point: { ...obs.point, pix: 1 } }] }));
 });

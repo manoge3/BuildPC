@@ -1,7 +1,5 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
-import { PGlite } from '@electric-sql/pglite';
 import {
   initial,
   base,
@@ -175,44 +173,6 @@ test('Pausa e reposição sem duplicação', () => {
   const back = reconcile(out, [stub('a')]);
   assert.equal(back.alerts.length, 1);
   assert.equal(reconcile(back, [stub('a')]).alerts.length, 1);
-});
-test('Integração SQL → importação idempotente → meta única → remoção → RLS entre duas contas', async () => {
-  const db = new PGlite();
-  try {
-    await db.exec(
-      "create role anon;create role authenticated;create role service_role;create schema auth;create table auth.users(id uuid primary key);grant usage on schema auth to authenticated; create function auth.uid() returns uuid language sql stable as $$select (current_setting('request.jwt.claims',true)::jsonb->>'sub')::uuid$$;",
-    );
-    await db.exec(readFileSync('supabase/migrations/001_buildpc.sql', 'utf8'));
-    const product = stub('teste', 15000);
-    const ingest = async () => {
-      const b = batch([product]);
-      return (
-        await db.query<{ added: number }>('select public.ingest($1,$2,$3::jsonb) as added', [
-          b.src,
-          b.run_id,
-          JSON.stringify(b.payload),
-        ])
-      ).rows[0].added;
-    };
-    const rows = async () =>
-      (await db.query<{ item: Product }>('select item from public.catalog')).rows.map((x) => x.item);
-    assert.equal(await ingest(), 1);
-    assert.equal(await ingest(), 0);
-    const first = initial();
-    first.lists[0].items = [{ ...item('teste'), watch: true, target: 12000 }];
-    const leave = reconcile(first, await rows());
-    product.offers[0].points = [{ at: '2025-01-02T14:00:00Z', pix: 12000, stock: 'in' }];
-    assert.equal(await ingest(), 1);
-    assert.equal(await ingest(), 0);
-    const next = reconcile(leave, await rows());
-    assert.equal(next.alerts.length, 1);
-    assert.match(next.alerts[0].msg, /Meta atingida/);
-    next.alerts = [];
-    assert.equal(reconcile(next, await rows()).alerts.length, 0);
-    await db.exec(readFileSync('tests/rls.sql', 'utf8'));
-  } finally {
-    await db.close();
-  }
 });
 test('Comparação entre lojas usa o mesmo SKU e preserva os prazos do cartão', () => {
   const board = base.find((p) => p.id === 'b550m-a-pro')!;

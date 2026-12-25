@@ -51,7 +51,6 @@ for (const engine of process.env.QUICK ? [chromium] : [chromium, firefox, webkit
   };
   p.on('pageerror', (err) => errors.push([name, err.message.slice(0, 140)]));
   await p.route('**/api/feed', (route) => route.abort());
-  await p.route('**/api/sync', (route) => route.fulfill({ json: { user: null } }));
   const run = { name, widths: [], flows: [] };
   try {
     await p.goto(url);

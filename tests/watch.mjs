@@ -43,7 +43,6 @@ for (const engine of process.env.QUICK ? [chromium] : [chromium, firefox, webkit
     page.setDefaultTimeout(5000);
     let rev = 0,
       requests = 0;
-    await page.route('**/api/sync', (r) => r.fulfill({ json: { user: null } }));
     await page.route('**/api/feed', (r) => {
       requests++;
       if (rev === -1) return r.abort();

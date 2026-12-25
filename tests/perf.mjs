@@ -1,3 +1,4 @@
+import assert from 'node:assert/strict';
 import { chromium } from 'playwright';
 import { writeFileSync, mkdirSync } from 'node:fs';
 const b = await chromium.launch({ executablePath: process.env.CHROME, args: ['--no-sandbox'] });
@@ -45,3 +46,6 @@ for (const [width, height] of [
 writeFileSync('evidence/perf.json', JSON.stringify(results, null, 2));
 console.log(results);
 await b.close();
+for (const run of results) {
+  assert.ok(run.cls <= 0.1, 'Mudança de layout excessiva a ' + run.width + ' px');
+}

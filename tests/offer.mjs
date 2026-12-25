@@ -7,7 +7,6 @@ try {
   const p = await browser.newPage({ viewport: { width: 1320, height: 850 }, locale: 'pt-BR' });
   p.setDefaultTimeout(5500);
   await p.route('**/api/feed', (r) => r.abort());
-  await p.route('**/api/sync', (r) => r.fulfill({ json: { user: null } }));
   await p.goto((process.env.TEST_URL ?? 'http://127.0.0.1:4100') + '/?p=produto&id=b550m-a-pro');
   await p.locator('.callout').waitFor();
   assert.equal(await p.locator('.offer').count(), 2);
@@ -19,6 +18,7 @@ try {
     () => JSON.parse(localStorage.getItem('buildpc-v1')).lists[0].items[0]?.offer === 'terabyte-b550m-a-pro',
   );
   await p.reload();
+  await p.waitForSelector('main[data-ready=true]');
   const button = p.locator('.offer').first().getByRole('button');
   assert.match(await button.innerText(), /-R\$\s?70,00/);
   await button.click();

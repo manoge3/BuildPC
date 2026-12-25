@@ -141,3 +141,22 @@ export const state = z
       s.lists.some((l) => l.id === s.active) &&
       s.lists.every((l) => l.items.every((i) => !i.id.startsWith('demo-'))),
   );
+
+// Only display retail links for a reviewed store and its exact public origin.
+const shops = new Map([
+  ['Pichau', 'https://www.pichau.com.br'],
+  ['TerabyteShop', 'https://www.terabyteshop.com.br'],
+]);
+export const publicFeed = feed.refine((products) =>
+  products.every((p) =>
+    p.offers.every((o) => {
+      if (!URL.canParse(o.url)) return false;
+      const origin = shops.get(o.store);
+      return (
+        !!origin &&
+        new URL(o.url).origin === origin &&
+        (!o.foreign || (URL.canParse(o.foreign.source) && new URL(o.foreign.source).origin === origin))
+      );
+    }),
+  ),
+);

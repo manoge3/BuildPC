@@ -7,11 +7,8 @@ import {
   Bookmark,
   GitCompareArrows,
   Clock3,
-  ChevronRight,
   Bell,
   Check,
-  Plus,
-  LayoutGrid,
 } from 'lucide-react';
 import {
   brl,
@@ -35,6 +32,8 @@ import {
   type Product,
   type Pay,
 } from '../lib/core';
+import { Assembly } from './assembly';
+import { PriceIndex } from './price-index';
 import { Market, Coverage, crossShop } from './market';
 import { Refresh } from './inbox';
 import { usePC, Art, Icon, Head, toCents, Stat } from './context';
@@ -80,7 +79,7 @@ function SearchBar({ inline = false }: { inline?: boolean }) {
         aria-controls="suggestions"
         aria-expanded={!!items.length && focus}
         aria-activedescendant={active >= 0 ? 'hit' + active : undefined}
-        placeholder="Busque uma peça ou modelo"
+        placeholder="Buscar peça ou modelo"
         defaultValue={r.q ?? ''}
         onFocus={() => show(true)}
         onChange={(e) => {
@@ -254,68 +253,26 @@ export function Home({ previous, offline }: { previous: State; offline: boolean 
           </div>
         </div>
       ) : (
-        <div className="hero">
-          <div className="visual" aria-hidden="true">
-            <svg viewBox="0 0 720 410" fill="none" preserveAspectRatio="xMidYMid slice">
-              {Array.from({ length: 6 }, (_, i) => (
-                <path
-                  key={i}
-                  transform={'translate(0 ' + i * 9 + ')'}
-                  d="M75 320H210L385 145H585L706 24H780 M96 380H400L550 230H687L776 141"
-                  stroke="currentColor"
-                  strokeWidth=".7"
-                />
-              ))}
-              <g fill="currentColor">
-                {[
-                  [75, 320],
-                  [210, 329],
-                  [385, 163],
-                  [585, 145],
-                  [550, 248],
-                  [400, 380],
-                  [687, 257],
-                ].map(([x, y]) => (
-                  <circle key={x} cx={x} cy={y} r="3" />
-                ))}
-              </g>
-            </svg>
-            <img fetchPriority="high" src="/gpu.webp" alt="" />
-          </div>
-          <div key="search" className="heroText">
-            <h1>
-              Monte seu PC.
-              <br />
-              <span>Pague menos.</span>
-            </h1>
-            <p>Compare preços, acompanhe peças e planeje seu setup.</p>
+        <div className="cover">
+          <h1>
+            Quanto custa
+            <br />
+            <span>seu próximo PC?</span>
+          </h1>
+          <p>Compare peças e calcule o custo da montagem.</p>
+          <Assembly />
+          <div key="search" className="finder">
             <SearchBar key="main" />
             <button className="start" onClick={() => go('montar')}>
-              <Plus size={17} />
-              Começar uma montagem
-              <ChevronRight size={15} />
+              Começar uma montagem <ArrowUpRight size={17} />
             </button>
           </div>
         </div>
       )}
-      <div className="cats">
-        {Object.entries(categories)
-          .slice(0, 6)
-          .map(([k, v]) => (
-            <button key={k} onClick={() => go('explorar', { cat: k })}>
-              <Icon cat={k} size={22} />
-              {v}
-            </button>
-          ))}
-        <button onClick={() => go('explorar')}>
-          <LayoutGrid size={19} />
-          Ver tudo
-        </button>
-      </div>
-      <section>
+      <section className="price-index">
         <div className="split sectionTitle">
           <div>
-            <h2>{found.length ? 'Quedas de preço' : 'Preços em destaque'}</h2>
+            <h2>{found.length ? 'Quedas de preço' : 'Preços por peça'}</h2>
             <small className="time">
               <Clock3 size={14} />
               {demo ? 'Simulação' : offline ? 'Consulta salva' : 'Última consulta'} ·{' '}
@@ -331,23 +288,20 @@ export function Home({ previous, offline }: { previous: State; offline: boolean 
               ))}
             </div>
           )}
-          <button className="link" onClick={() => go(found.length ? 'radar' : 'explorar')}>
-            Ver todos
-            <ArrowRight size={17} />
+          <button className="link" onClick={() => go('radar')}>
+            Radar de mercado <ArrowRight size={17} />
           </button>
         </div>
-        <Grid period={n} rows={(found.length ? found.map((x) => x.p) : ps).slice(0, 4)} />
-        {!found.length && (
-          <p className="note">
-            Ainda não há histórico suficiente para confirmar quedas em 30 dias. Valores sem frete, sujeitos à
-            confirmação na loja.
-          </p>
+        {found.length ? (
+          <Grid period={n} rows={found.map((x) => x.p).slice(0, 4)} />
+        ) : (
+          <PriceIndex rows={ps} />
         )}
       </section>
       <Market compact />
       <div className="paths">
         {[
-          ['radar', 'Radar de mercado', 'Veja o que mudou nos últimos dias.'],
+          ['montar', 'Montar PC', 'Veja quais peças encaixam e o que falta conferir.'],
           ['fps', 'FPS Lab', 'Consulte testes para sua resolução.'],
           ['guias', 'Guias de montagem', 'Confira os encaixes antes de comprar.'],
         ].map(([p, t, desc]) => (
