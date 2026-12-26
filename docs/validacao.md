@@ -1,4 +1,6 @@
-# BuildPC • Validação da versão sem contas
+# Histórico de validação da versão 1
+
+Veja a [versão 2](buildpc-2.md).
 
 [Prévia](https://buildpc-80jadx91r-gui-s-projects5.vercel.app/) · [Dados locais](https://buildpc-80jadx91r-gui-s-projects5.vercel.app/?p=dados)
 

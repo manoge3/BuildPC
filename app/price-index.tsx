@@ -12,7 +12,7 @@ export function PriceIndex({ rows }: { rows: Product[] }) {
     rows.some((p) => p.cat === cat),
   );
   const filter = available.includes(category) ? category : '';
-  const filtered = rows.filter((p) => !filter || p.cat === filter);
+  const filtered = rows.filter((p) => p.offers.length && (!filter || p.cat === filter));
   // Prioritize components with more than one offer.
   const products = filtered
     .slice()
@@ -46,11 +46,12 @@ export function PriceIndex({ rows }: { rows: Product[] }) {
       </div>
       <div aria-live="polite">
         {products.map((p) => {
-          const pix = quote(p);
+          const best = quote(p, undefined, payment);
           const shop =
-            p.offers.find((o) => pix !== undefined && quote(p, o.id) === pix) ??
+            p.offers.find((o) => best !== undefined && quote(p, o.id, payment) === best) ??
             p.offers.find((o) => quote(p, o.id, 'card') !== undefined) ??
             p.offers[0];
+          const pix = quote(p, shop.id);
           const saved = list.items.some((i) => i.id === p.id);
           const price = quote(p, shop.id, 'card');
           return (
@@ -69,6 +70,7 @@ export function PriceIndex({ rows }: { rows: Product[] }) {
                 </span>
                 <span className="store">
                   {shop.store}
+                  {latest(shop).archive ? ' · arquivo' : ''}
                   <small>{stamp(latest(shop).at)}</small>
                 </span>
                 <span className="credit">
@@ -92,7 +94,10 @@ export function PriceIndex({ rows }: { rows: Product[] }) {
         })}
       </div>
       <div className="split ledger-foot">
-        <small>Loja escolhida pelo menor Pix. O preço no cartão é da mesma loja. Frete à parte.</small>
+        <small>
+          Menor valor observado em {payment === 'pix' ? 'Pix' : 'cartão'}. Ambos os preços são da mesma loja.
+          Frete à parte.
+        </small>
         <button className="link" onClick={() => go('explorar', filter ? { cat: filter } : {})}>
           {filter ? 'Ver categoria' : 'Ver catálogo'} <ArrowRight size={16} />
         </button>

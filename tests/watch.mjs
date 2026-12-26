@@ -77,7 +77,7 @@ for (const engine of process.env.QUICK ? [chromium] : [chromium, firefox, webkit
     await page.locator('.sourceRow').first().waitFor();
     await check('radar');
     await page.goto(url + '/?p=explorar&cat=mouse');
-    await page.getByRole('heading', { name: 'Explorar hardware', exact: true }).waitFor();
+    await page.getByRole('heading', { name: 'Peças e periféricos', exact: true }).waitFor();
     await page.waitForSelector('main[data-ready=true]');
     assert.equal(await page.locator('.tile').count(), 5);
     await check('mouses');

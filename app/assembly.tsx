@@ -6,7 +6,21 @@ import { Layers2, Layers3 } from 'lucide-react';
 export function Assembly() {
   const [open, expand] = useState(true);
   return (
-    <figure className="assembly" data-open={open}>
+    <figure
+      onPointerMove={(e) => {
+        if (e.pointerType === 'mouse' && !window.matchMedia('(prefers-reduced-motion:reduce)').matches) {
+          const b = e.currentTarget.getBoundingClientRect();
+          e.currentTarget.style.setProperty('--turn', ((e.clientX - b.left) / b.width - 0.5) * 12 + 'deg');
+          e.currentTarget.style.setProperty('--lean', ((e.clientY - b.top) / b.height - 0.5) * -9 + 'deg');
+        }
+      }}
+      onPointerLeave={(e) => {
+        e.currentTarget.style.removeProperty('--turn');
+        e.currentTarget.style.removeProperty('--lean');
+      }}
+      className="assembly"
+      data-open={open}
+    >
       <div
         className="exploded"
         role="img"
@@ -30,7 +44,7 @@ export function Assembly() {
         aria-label={open ? 'Montar a placa de vídeo' : 'Separar as camadas da placa de vídeo'}
       >
         {open ? <Layers2 size={17} /> : <Layers3 size={17} />}
-        {open ? 'Montar placa' : 'Ver camadas'}
+        {open ? 'Juntar camadas' : 'Separar camadas'}
       </button>
     </figure>
   );

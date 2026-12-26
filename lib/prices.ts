@@ -19,7 +19,7 @@ const priceFile = z.strictObject({
 });
 export class ReviewNeeded extends Error {}
 export function sourceId(store: string) {
-  const id = store.trim().toLowerCase();
+  const id = store === 'KaBuM!' ? 'kabum' : store.trim().toLowerCase();
   if (!/^[a-z0-9-]{1,80}$/.test(id)) throw new ReviewNeeded('Loja sem identificação de fonte');
   return 'feed-' + id;
 }

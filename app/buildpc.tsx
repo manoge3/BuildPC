@@ -31,32 +31,38 @@ import { Home, Explore, Detail, Compare, Radar } from './shop';
 import { Plans, Lab, Guides } from './plans';
 import { readCatalog, type Revision } from '../lib/catalog-client';
 import { LocalData } from './local-data';
+import { readState as read, getIDs } from '../lib/persistence';
+import { Monitor, Heart } from 'lucide-react';
 import { Inbox } from './inbox';
 const nav = [
   ['inicio', 'Início', House],
-  ['explorar', 'Explorar', Compass],
-  ['lista', 'Minha Lista', Bookmark],
+  ['pcs', 'PCs prontos', Monitor],
+  ['explorar', 'Peças e periféricos', Compass],
   ['montar', 'Montar PC', Box],
-  ['fps', 'FPS Lab', Gamepad2],
+  ['lista', 'Meus PCs', Bookmark],
 ] as const;
 const secondary = [
+  ['fps', 'FPS Lab'],
   ['radar', 'Radar de mercado'],
   ['ranking', 'Rankings'],
   ['guias', 'Guias'],
   ['importados', 'Importados'],
   ['dados', 'Dados locais'],
 ];
-const route = () => Object.fromEntries(new URLSearchParams(location.search));
+const route = (): Route => {
+  const product = location.pathname.match(/^\/produto\/([\w-]+)$/)?.[1];
+  if (product) return { p: 'produto', id: product };
+  const params = new URLSearchParams(location.search);
+  return Object.fromEntries(
+    Array.from(params)
+      .filter(([k]) => /^[a-z]{1,15}$/.test(k))
+      .map(([k, v]) => [k, v.slice(0, k === 'filtros' ? 1800 : 200)]),
+  );
+};
 const key = 'buildpc-v1';
-function read(k: string): State {
-  try {
-    const s = JSON.parse(localStorage.getItem(k) ?? 'null');
-    return s?.lists?.length ? s : initial();
-  } catch {
-    return initial();
-  }
-}
 export default function BuildPC({ initialRoute }: { initialRoute: Route }) {
+  const [favorites, mark] = useState<string[]>([]),
+    [recover, recovery] = useState(false);
   const [r, setR] = useState<Route>(initialRoute),
     [ps, setPS] = useState<Product[]>(base),
     [s, set] = useState<State>(initial),
@@ -89,7 +95,9 @@ export default function BuildPC({ initialRoute }: { initialRoute: Route }) {
     history[replace ? 'replaceState' : 'pushState'](
       { ...history.state, bp: true },
       '',
-      '?' + new URLSearchParams(q),
+      !demo && q.p === 'produto' && base.some((p) => p.id === q.id)
+        ? '/produto/' + q.id
+        : '/?' + new URLSearchParams(q),
     );
     setR(q);
     if (!replace) {
@@ -102,7 +110,12 @@ export default function BuildPC({ initialRoute }: { initialRoute: Route }) {
     const params = route(),
       isDemo = params.demo === '1';
     setR(params);
-    const guest = read(isDemo ? key + '-demo' : key);
+    const prefix = isDemo ? key + '-demo' : key;
+    const guest = read(prefix);
+    mark(getIDs(prefix + '-favoritos'));
+    try {
+      recovery(!!localStorage.getItem(prefix + '-recuperar'));
+    } catch {}
     async function load() {
       let products = base,
         failed = false;
@@ -129,6 +142,12 @@ export default function BuildPC({ initialRoute }: { initialRoute: Route }) {
         cursor.current = current;
         set(current);
       }
+      const ids = getIDs(prefix + '-comparar', true);
+      group((prev) => {
+        if (prev.length) return prev;
+        const found = ids.map((id) => products.find((p) => p.id === id)).filter((x): x is Product => !!x);
+        return found.filter((p) => p.cat === found[0].cat).slice(0, 4);
+      });
       init(true);
     }
     cursor.current = guest;
@@ -228,7 +247,30 @@ export default function BuildPC({ initialRoute }: { initialRoute: Route }) {
       notify('Não foi possível salvar neste navegador.');
     }
   }, [ready, s, demo]);
+  useEffect(() => {
+    if (ready)
+      try {
+        sessionStorage.setItem(
+          (demo ? key + '-demo' : key) + '-comparar',
+          JSON.stringify(compare.map((p) => p.id)),
+        );
+      } catch {}
+  }, [compare, demo, ready]);
+  function star(id: string) {
+    const ids = favorites.includes(id) ? favorites.filter((v) => v !== id) : [...favorites, id];
+    mark(ids);
+    try {
+      localStorage.setItem((demo ? key + '-demo' : key) + '-favoritos', JSON.stringify(ids));
+      notify(ids.includes(id) ? 'Adicionado aos favoritos' : 'Removido dos favoritos');
+    } catch {
+      notify('Favoritos disponíveis somente nesta sessão.');
+    }
+  }
   function change(next: State) {
+    if (next.lists.length > 100 || next.lists.some((l) => l.items.length > 200)) {
+      notify('Limite de listas ou peças atingido. Exporte uma cópia.');
+      return;
+    }
     initChanged.current = true;
     if (!ready && !demo) {
       try {
@@ -277,8 +319,18 @@ export default function BuildPC({ initialRoute }: { initialRoute: Route }) {
     else if (compare.length === 4) notify('Compare até quatro produtos.');
     else group([...compare, p]);
   }
+  useEffect(() => {
+    if (!ready) return;
+    const name = ps.find((p) => p.id === r.id);
+    document.title =
+      page === 'produto' && name
+        ? [name.brand, name.model, name.variant].join(' ') + ' | BuildPC'
+        : (nav.find((v) => v[0] === page)?.[1] ||
+            secondary.find((v) => v[0] === page)?.[1] ||
+            'Compare peças') + ' | BuildPC';
+  }, [page, r.id, ps, ready]);
   const prod = ps.find((x) => x.id === r.id);
-  const activeNav = page === 'produto' ? 'explorar' : page;
+  const activeNav = page === 'produto' ? (prod?.cat === 'pc' ? 'pcs' : 'explorar') : page;
   return (
     <C.Provider
       value={{
@@ -293,6 +345,8 @@ export default function BuildPC({ initialRoute }: { initialRoute: Route }) {
         save,
         toggle,
         compare,
+        favorites,
+        star,
         notify,
         catalog: { checked, refreshing, offline, refresh: () => void refresh(true) },
       }}
@@ -315,12 +369,21 @@ export default function BuildPC({ initialRoute }: { initialRoute: Route }) {
                 onClick={() => go(p)}
               >
                 <I size={20} />
-                {t}
+                <span className="longNav">{t}</span>
+                <span className="shortNav">{p === 'explorar' ? 'Peças' : p === 'pcs' ? 'Prontos' : t}</span>
                 {p === 'lista' && list.items.length > 0 && <i>{list.items.length}</i>}
               </button>
             ))}
           </nav>
           <div className="flex items-center gap-3">
+            <button
+              className="square"
+              title="Favoritos"
+              aria-label="Favoritos"
+              onClick={() => go('explorar', { fav: '1' })}
+            >
+              <Heart size={19} fill={favorites.length ? 'currentColor' : 'none'} />
+            </button>
             <button aria-label="Alertas" className="square" onClick={() => go('alertas')}>
               <Bell size={20} />
               {!!s.alerts.length && <i>{s.alerts.length}</i>}
@@ -332,6 +395,31 @@ export default function BuildPC({ initialRoute }: { initialRoute: Route }) {
           </div>
         </div>
       </header>
+      {recover && (
+        <div className="wrap restore" role="status">
+          A cópia anterior está incompleta.{' '}
+          <button
+            className="link"
+            onClick={() => {
+              const slot = (demo ? key + '-demo' : key) + '-recuperar';
+              try {
+                const raw = localStorage.getItem(slot);
+                if (!raw) return;
+                const a = document.createElement('a');
+                a.href = URL.createObjectURL(new Blob([raw], { type: 'application/json' }));
+                a.download = 'buildpc-recuperar.json';
+                a.click();
+                setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+                recovery(false);
+              } catch {
+                notify('Cópia indisponível');
+              }
+            }}
+          >
+            Baixar para recuperação
+          </button>
+        </div>
+      )}
       {demo && (
         <div className="banner">
           Demonstração · dados fictícios <a href="/">Voltar aos dados reais</a>
@@ -358,8 +446,8 @@ export default function BuildPC({ initialRoute }: { initialRoute: Route }) {
           <p role="status">Preparando o catálogo de demonstração…</p>
         ) : page === 'inicio' ? (
           <Home previous={previous} offline={offline} />
-        ) : page === 'explorar' || page === 'importados' ? (
-          <Explore />
+        ) : page === 'explorar' || page === 'pcs' || page === 'importados' ? (
+          <Explore key={page} />
         ) : page === 'produto' && prod ? (
           <Detail key={prod.id} p={prod} />
         ) : page === 'comparar' ? (

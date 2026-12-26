@@ -383,7 +383,11 @@
       "Socket": "AM4",
       "RAM": "DDR4",
       "Chipset": "B550",
-      "Formato": "mATX"
+      "Formato": "mATX",
+      "Slots": 2,
+      "Máximo": 64,
+      "NVMe": 1,
+      "M.2": "NVMe 2280"
     },
     "condition": "Novo",
     "warranty": 12,
@@ -419,7 +423,8 @@
           }
         ]
       }
-    ]
+    ],
+    "source": "https://br.msi.com/Motherboard/B550M-A-PRO/Specification"
   },
   {
     "id": "snv3s-500g",
@@ -494,7 +499,11 @@
     "variant": "Preto",
     "sku": "CA-603B",
     "spec": {
-      "Torre": "Mid Tower"
+      "Torre": "Mid Tower",
+      "Limite": 370,
+      "Altura máxima": 175,
+      "Radiador": 360,
+      "Formatos": "ATX,mATX,Mini-ITX,E-ATX"
     },
     "condition": "Novo",
     "warranty": 12,
@@ -514,7 +523,8 @@
           }
         ]
       }
-    ]
+    ],
+    "source": "https://www.pichau.com.br/gabinete-gamer-redragon-aeroflow-mid-tower-preto-ca-603b"
   },
   {
     "id": "r-ag200-bknnmn-g",
@@ -1030,7 +1040,11 @@
       "Chipset": "B650",
       "Socket": "AM5",
       "Formato": "mATX",
-      "RAM": "DDR5"
+      "RAM": "DDR5",
+      "Slots": 2,
+      "Máximo": 128,
+      "NVMe": 1,
+      "M.2": "NVMe 2280"
     },
     "condition": "Novo",
     "warranty": 12,
@@ -1051,6 +1065,1015 @@
           }
         ]
       }
+    ],
+    "source": "https://www.gigabyte.com/Motherboard/B650M-GAMING-WIFI-rev-10/sp"
+  },
+  {
+    "id": "hv-h2002wp",
+    "cat": "headset",
+    "brand": "Havit",
+    "model": "H2002D",
+    "variant": "Branco e roxo",
+    "sku": "HV-H2002WP",
+    "condition": "Novo",
+    "spec": {
+      "Cor": "Branco e roxo",
+      "Driver": "53 mm",
+      "Conexão": "P3 3,5 mm",
+      "Plataformas": "Xbox One / PS4"
+    },
+    "offers": [
+      {
+        "id": "br-hv-h2002wp",
+        "store": "KaBuM!",
+        "url": "https://www.kabum.com.br/produto/405788/headset-gamer-havit-h2002d-drivers-53mm-p3-xbox-one-e-ps4-branco-e-roxo-hv-h2002wp",
+        "points": [
+          {
+            "at": "2026-12-26T03:56:47Z",
+            "stock": "in",
+            "pix": 17999
+          }
+        ]
+      }
     ]
+  },
+  {
+    "id": "ca-601w",
+    "cat": "box",
+    "brand": "Redragon",
+    "model": "Reflect",
+    "variant": "Branco",
+    "sku": "CA-601W",
+    "condition": "Novo",
+    "spec": {
+      "Torre": "Mid Tower",
+      "Cor": "Branco"
+    },
+    "offers": [
+      {
+        "id": "br-ca-601w",
+        "store": "Pichau",
+        "url": "https://www.pichau.com.br/gabinete-gamer-redragon-reflect-mid-tower-lateral-de-vidro-branco-ca-601w",
+        "points": [
+          {
+            "at": "2026-12-26T03:56:43Z",
+            "stock": "unknown",
+            "pix": 36999,
+            "card": 43528,
+            "months": 12,
+            "part": 3627,
+            "archive": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "52658",
+    "cat": "pc",
+    "brand": "Mancer",
+    "model": "Afrodite",
+    "variant": "Ryzen 5 5600GT · 16 GB",
+    "sku": "52658",
+    "condition": "Novo",
+    "spec": {
+      "Processador": "Ryzen 5 5600GT",
+      "GPU": "A confirmar",
+      "RAM": "16 GB DDR4",
+      "Armazenamento": "SSD 480 GB",
+      "Uso": "Gamer"
+    },
+    "offers": [
+      {
+        "id": "br-52658",
+        "store": "Pichau",
+        "url": "https://www.pichau.com.br/pc-gamer-mancer-afrodite-ryzen-5-5600gt-16gb-ddr4-ssd-480gb-52658",
+        "points": [
+          {
+            "at": "2026-12-26T03:56:43Z",
+            "stock": "unknown",
+            "pix": 294658,
+            "card": 346657,
+            "months": 12,
+            "part": 28888,
+            "archive": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "43011",
+    "cat": "pc",
+    "brand": "T-Gamer",
+    "model": "Commander",
+    "variant": "Ryzen 5 5500 · Radeon RX 550",
+    "sku": "43011",
+    "condition": "Novo",
+    "spec": {
+      "Processador": "Ryzen 5 5500",
+      "GPU": "Radeon RX 550",
+      "RAM": "16 GB DDR4 (2 × 8 GB)",
+      "Armazenamento": "SSD 480 GB",
+      "Uso": "Gamer"
+    },
+    "offers": [
+      {
+        "id": "br-43011",
+        "store": "TerabyteShop",
+        "url": "https://www.terabyteshop.com.br/produto/43011/pc-gamer-t-gamer-commander-amd-ryzen-5-5500-amd-radeon-rx-550-16gb-2x8gb-ddr4-ssd-480gb",
+        "points": [
+          {
+            "at": "2026-12-26T03:56:43Z",
+            "stock": "unknown",
+            "pix": 341999,
+            "card": 402352,
+            "months": 12,
+            "part": 33529,
+            "archive": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "59220",
+    "cat": "pc",
+    "brand": "Pichau",
+    "model": "Afrodite",
+    "variant": "Ryzen 5 5500 · Radeon RX 6400 4 GB",
+    "sku": "59220",
+    "condition": "Novo",
+    "spec": {
+      "Processador": "Ryzen 5 5500",
+      "GPU": "Radeon RX 6400 4 GB",
+      "RAM": "16 GB DDR4",
+      "Armazenamento": "SSD 480 GB",
+      "Uso": "Gamer"
+    },
+    "offers": [
+      {
+        "id": "br-59220",
+        "store": "Pichau",
+        "url": "https://www.pichau.com.br/pc-gamer-pichau-afrodite-amd-ryzen-5-5500-radeon-rx-6400-4gb-16gb-ddr4-ssd-480gb-59220",
+        "points": [
+          {
+            "at": "2026-12-26T03:56:43Z",
+            "stock": "unknown",
+            "pix": 279979,
+            "card": 329387,
+            "months": 12,
+            "part": 27449,
+            "archive": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gs24f14",
+    "cat": "monitor",
+    "brand": "Gigabyte",
+    "model": "GS24F14",
+    "variant": "23,8″ • Full HD",
+    "sku": "GS24F14",
+    "condition": "Novo",
+    "spec": {
+      "Resolução": "Full HD",
+      "Painel": "IPS",
+      "Tamanho": "23,8″",
+      "Hz": 144,
+      "Conexão": "HDMI / DP",
+      "Tecnologia": "FreeSync"
+    },
+    "offers": [
+      {
+        "id": "br-gs24f14",
+        "store": "Pichau",
+        "url": "https://www.pichau.com.br/monitor-gamer-gigabyte-gs24f14-23-8-pol-ips-fhd-1ms-144hz-freesync-angulo-ajustavel-hdmi-dp-gs24f14",
+        "points": [
+          {
+            "at": "2026-12-26T03:56:43Z",
+            "stock": "unknown",
+            "pix": 59999,
+            "card": 70587,
+            "months": 12,
+            "part": 5882,
+            "archive": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ag-rw12-5x1-bk",
+    "cat": "fan",
+    "brand": "Acegeek",
+    "model": "RW12",
+    "variant": "Kit 5 × 120 mm",
+    "sku": "AG-RW12-5X1-BK",
+    "condition": "Novo",
+    "spec": {
+      "Diâmetro": "120 mm",
+      "Unidades": 5
+    },
+    "offers": [
+      {
+        "id": "br-ag-rw12-5x1-bk",
+        "store": "Pichau",
+        "url": "https://www.pichau.com.br/kit-ventoinhas-acegeek-rw12-5x1-rainbow-5x120mm-preto-ag-rw12-5x1-bk",
+        "points": [
+          {
+            "at": "2026-12-26T03:56:43Z",
+            "stock": "unknown",
+            "pix": 4999,
+            "card": 5881,
+            "months": 5,
+            "part": 1176,
+            "archive": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hv-mp861",
+    "cat": "mousepad",
+    "brand": "Havit",
+    "model": "MP861",
+    "variant": "700 × 300 mm",
+    "sku": "HV-MP861",
+    "condition": "Novo",
+    "spec": {
+      "Espessura": "3 mm"
+    },
+    "offers": [
+      {
+        "id": "br-hv-mp861",
+        "store": "Pichau",
+        "url": "https://www.pichau.com.br/mousepad-gamer-havit-mp861-700x300x3mm-hv-mp861",
+        "points": [
+          {
+            "at": "2026-12-26T03:56:43Z",
+            "stock": "unknown",
+            "pix": 2499,
+            "card": 2940,
+            "months": 2,
+            "part": 1470,
+            "archive": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "st2000dm008",
+    "cat": "hd",
+    "brand": "Seagate",
+    "model": "BarraCuda",
+    "variant": "2 TB",
+    "sku": "ST2000DM008",
+    "condition": "Novo",
+    "spec": {
+      "Capacidade": "2 TB",
+      "Protocolo": "SATA III",
+      "Rotação": "7200 rpm",
+      "Cache": "256 MB"
+    },
+    "offers": [
+      {
+        "id": "br-st2000dm008",
+        "store": "Pichau",
+        "url": "https://www.pichau.com.br/hd-seagate-barracuda-2tb-7200rpm-sata-iii-6gb-s-cache-256mb-st2000dm008",
+        "points": [
+          {
+            "at": "2026-12-26T03:56:43Z",
+            "stock": "unknown",
+            "pix": 99999,
+            "card": 117646,
+            "months": 12,
+            "part": 9804,
+            "archive": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "doe360-bk",
+    "cat": "cooler",
+    "brand": "Aigo",
+    "model": "Darkflash DOE360",
+    "variant": "ARGB · Preto",
+    "sku": "DOE360-BK",
+    "condition": "Novo",
+    "spec": {
+      "Radiador": 360,
+      "Tipo": "Water cooler"
+    },
+    "offers": [
+      {
+        "id": "br-doe360-bk",
+        "store": "Pichau",
+        "url": "https://www.pichau.com.br/water-cooler-aigo-darkflash-doe360-argb-360mm-preto-doe360-bk",
+        "points": [
+          {
+            "at": "2026-12-26T03:56:43Z",
+            "stock": "unknown",
+            "pix": 37999,
+            "card": 44705,
+            "months": 12,
+            "part": 3725,
+            "archive": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "r8-sp04-rbw-v2",
+    "cat": "audio",
+    "brand": "R8",
+    "model": "SP04",
+    "variant": "Caixas de som",
+    "sku": "R8-SP04-RBW-V2",
+    "condition": "Novo",
+    "spec": {
+      "RMS": "2 × 3 W",
+      "Conexão": "USB"
+    },
+    "offers": [
+      {
+        "id": "br-r8-sp04-rbw-v2",
+        "store": "Pichau",
+        "url": "https://www.pichau.com.br/caixa-de-som-r8-sp04-2x3w-rms-usb-preto-r8-sp04-rbw-v2",
+        "points": [
+          {
+            "at": "2026-12-26T03:56:43Z",
+            "stock": "unknown",
+            "pix": 2799,
+            "card": 3293,
+            "months": 3,
+            "part": 1098,
+            "archive": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mic-07-bk",
+    "cat": "mic",
+    "brand": "Marvo",
+    "model": "Blast 60",
+    "variant": "RGB · Preto",
+    "sku": "MIC-07-BK",
+    "condition": "Novo",
+    "spec": {
+      "Conexão": "USB"
+    },
+    "offers": [
+      {
+        "id": "br-mic-07-bk",
+        "store": "Pichau",
+        "url": "https://www.pichau.com.br/microfone-gamer-marvo-blast-60-rgb-usb-preto-mic-07-bk",
+        "points": [
+          {
+            "at": "2026-12-26T03:56:43Z",
+            "stock": "unknown",
+            "pix": 13999,
+            "card": 16469,
+            "months": 12,
+            "part": 1372,
+            "archive": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "81hb02d",
+    "cat": "pad",
+    "brand": "8BitDo",
+    "model": "Ultimate 3-Mode",
+    "variant": "Preto",
+    "sku": "81HB02D",
+    "condition": "Novo",
+    "spec": {
+      "Conexão": "Bluetooth",
+      "Plataformas": "PC / Android"
+    },
+    "offers": [
+      {
+        "id": "br-81hb02d",
+        "store": "Pichau",
+        "url": "https://www.pichau.com.br/controle-8bitdo-ultimate3-mode-bluetooth-pc-android-preto-81hb02d",
+        "points": [
+          {
+            "at": "2026-12-26T03:56:43Z",
+            "stock": "unknown",
+            "pix": 33999,
+            "card": 39999,
+            "months": 12,
+            "part": 3333,
+            "archive": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mcr-cv400-bk",
+    "cat": "box",
+    "brand": "Mancer",
+    "model": "CV400",
+    "variant": "Preto",
+    "sku": "MCR-CV400-BK",
+    "condition": "Novo",
+    "spec": {
+      "Formatos": "mATX,Mini-ITX",
+      "Limite": 330,
+      "Torre": "Mid Tower",
+      "Radiador": 240,
+      "Ventoinhas": "5 × 120 mm"
+    },
+    "offers": [
+      {
+        "id": "br-mcr-cv400-bk",
+        "store": "Pichau",
+        "url": "https://www.pichau.com.br/gabinete-gamer-mancer-cv400-mid-tower-lateral-de-vidro-preto-mcr-cv400-bk",
+        "points": [
+          {
+            "at": "2026-12-26T03:56:43Z",
+            "stock": "unknown",
+            "pix": 24999,
+            "card": 29411,
+            "months": 12,
+            "part": 2451,
+            "archive": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "b550m-aorus-elite",
+    "cat": "board",
+    "brand": "Gigabyte",
+    "model": "B550M Aorus Elite",
+    "variant": "AM4 · DDR4",
+    "sku": "B550M-AORUS-ELITE",
+    "condition": "Novo",
+    "spec": {
+      "Chipset": "B550",
+      "Socket": "AM4",
+      "RAM": "DDR4",
+      "Formato": "mATX",
+      "Máximo": 128,
+      "Slots": 4,
+      "NVMe": 2,
+      "Revisão": "Dados para rev. 1.0 / 1.1 / 1.2. Confirme na loja.",
+      "M.2": "NVMe 2280"
+    },
+    "offers": [
+      {
+        "id": "br-b550m-aorus-elite",
+        "store": "Pichau",
+        "url": "https://www.pichau.com.br/placa-mae-gigabyte-b550m-aorus-elite-ddr4-socket-amd-am4-m-atx-chipset-amd-b550-b550m-aorus-elite",
+        "points": [
+          {
+            "at": "2026-12-26T03:56:43Z",
+            "stock": "unknown",
+            "pix": 69999,
+            "card": 82352,
+            "months": 12,
+            "part": 6863,
+            "archive": true
+          }
+        ]
+      }
+    ],
+    "source": "https://www.gigabyte.com/br/Motherboard/B550M-AORUS-ELITE-rev-10-11-12/sp"
+  },
+  {
+    "id": "306-7zp2b39-ce0",
+    "cat": "psu",
+    "brand": "MSI",
+    "model": "MAG A650BN",
+    "variant": "650 W",
+    "sku": "306-7ZP2B39-CE0",
+    "condition": "Novo",
+    "spec": {
+      "Potência": 650,
+      "Certificação": "80 Plus Bronze"
+    },
+    "offers": [
+      {
+        "id": "br-306-7zp2b39-ce0",
+        "store": "Pichau",
+        "url": "https://www.pichau.com.br/fonte-msi-mag-a650bn-650w-80-plus-bronze-preto-306-7zp2b39-ce0",
+        "points": [
+          {
+            "at": "2026-12-26T03:56:43Z",
+            "stock": "unknown",
+            "pix": 39999,
+            "card": 47058,
+            "months": 12,
+            "part": 3922,
+            "archive": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "maga550bnl",
+    "cat": "psu",
+    "brand": "MSI",
+    "model": "MAG A550BN",
+    "variant": "550 W",
+    "sku": "MAGA550BNL",
+    "condition": "Novo",
+    "spec": {
+      "Potência": 550,
+      "Certificação": "80 Plus Bronze"
+    },
+    "offers": [
+      {
+        "id": "br-maga550bnl",
+        "store": "Pichau",
+        "url": "https://www.pichau.com.br/fonte-msi-mag-a550bn-550w-80-plus-bronze-preto-maga550bnl",
+        "points": [
+          {
+            "at": "2026-12-26T03:56:43Z",
+            "stock": "unknown",
+            "pix": 28999,
+            "card": 34116,
+            "months": 12,
+            "part": 2843,
+            "archive": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "90-ga4uzz-00uanf",
+    "cat": "gpu",
+    "brand": "ASRock",
+    "model": "Radeon RX 6600",
+    "variant": "Challenger White",
+    "sku": "90-GA4UZZ-00UANF",
+    "condition": "Novo",
+    "spec": {
+      "Memória": "8 GB GDDR6",
+      "Barramento": "128 bits"
+    },
+    "offers": [
+      {
+        "id": "br-90-ga4uzz-00uanf",
+        "store": "Pichau",
+        "url": "https://www.pichau.com.br/placa-de-video-asrock-radeon-rx-6600-challenger-white-8gb-gddr6-128-bit-90-ga4uzz-00uanf",
+        "points": [
+          {
+            "at": "2026-12-26T03:56:43Z",
+            "stock": "unknown",
+            "pix": 135999,
+            "card": 159999,
+            "months": 12,
+            "part": 13333,
+            "archive": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "100-100000457box",
+    "cat": "cpu",
+    "brand": "AMD",
+    "model": "Ryzen 5 5500",
+    "variant": "AM4",
+    "sku": "100-100000457BOX",
+    "condition": "Novo",
+    "spec": {
+      "Socket": "AM4",
+      "Núcleos": 6,
+      "Threads": 12
+    },
+    "offers": [
+      {
+        "id": "br-100-100000457box",
+        "store": "Pichau",
+        "url": "https://www.pichau.com.br/processador-amd-ryzen-5-5500-6-core-12-threads-3-6ghz-4-2ghz-turbo-cache-19mb-am4-100-100000457box",
+        "points": [
+          {
+            "at": "2026-12-26T03:56:43Z",
+            "stock": "unknown",
+            "pix": 59999,
+            "card": 70587,
+            "months": 12,
+            "part": 5882,
+            "archive": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "100-100001503wof-br",
+    "cat": "cpu",
+    "brand": "AMD",
+    "model": "Ryzen 7 5700X3D",
+    "variant": "AM4",
+    "sku": "100-100001503WOF-BR",
+    "condition": "Novo",
+    "spec": {
+      "Socket": "AM4",
+      "Núcleos": 8,
+      "Threads": 16
+    },
+    "offers": [
+      {
+        "id": "br-100-100001503wof-br",
+        "store": "Pichau",
+        "url": "https://www.pichau.com.br/processador-amd-ryzen-7-5700x3d-8-core-16-threads-3-0ghz-4-1ghz-turbo-cache-100mb-am4-100-100001503wof-br",
+        "points": [
+          {
+            "at": "2026-12-26T03:56:43Z",
+            "stock": "unknown",
+            "pix": 169999,
+            "card": 199999,
+            "months": 12,
+            "part": 16667,
+            "archive": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "100-100000926wof-br",
+    "cat": "cpu",
+    "brand": "AMD",
+    "model": "Ryzen 7 5700X",
+    "variant": "AM4",
+    "sku": "100-100000926WOF-BR",
+    "condition": "Novo",
+    "spec": {
+      "Socket": "AM4",
+      "Núcleos": 8,
+      "Threads": 16
+    },
+    "offers": [
+      {
+        "id": "br-100-100000926wof-br",
+        "store": "Pichau",
+        "url": "https://www.pichau.com.br/processador-amd-ryzen-7-5700x-8-core-16-threads-3-4ghz-4-6ghz-turbo-cache-36mb-am4-100-100000926wof-br",
+        "points": [
+          {
+            "at": "2026-12-26T03:56:43Z",
+            "stock": "unknown",
+            "pix": 97999,
+            "card": 115293,
+            "months": 12,
+            "part": 9608,
+            "archive": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "a520m-s2h",
+    "cat": "board",
+    "brand": "Gigabyte",
+    "model": "A520M S2H",
+    "variant": "DDR4",
+    "sku": "A520M-S2H",
+    "condition": "Novo",
+    "spec": {
+      "Socket": "AM4",
+      "Chipset": "A520",
+      "RAM": "DDR4"
+    },
+    "offers": [
+      {
+        "id": "br-a520m-s2h",
+        "store": "Pichau",
+        "url": "https://www.pichau.com.br/placa-mae-gigabyte-a520m-s2h-ddr4-socket-am4-chipset-amd-a520-a520m-s2h",
+        "points": [
+          {
+            "at": "2026-12-26T03:56:43Z",
+            "stock": "unknown",
+            "pix": 52099,
+            "card": 61293,
+            "months": 12,
+            "part": 5108,
+            "archive": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "683l9aa",
+    "cat": "headset",
+    "brand": "HyperX",
+    "model": "Cloud Stinger 2 Core",
+    "variant": "Preto",
+    "sku": "683L9AA",
+    "condition": "Novo",
+    "spec": {
+      "Cor": "Preto",
+      "Driver": "40 mm"
+    },
+    "offers": [
+      {
+        "id": "br-683l9aa",
+        "store": "Pichau",
+        "url": "https://www.pichau.com.br/headset-gamer-hyperx-cloud-stinger-2-core-drivers-40mm-preto-683l9aa",
+        "points": [
+          {
+            "at": "2026-12-26T03:56:43Z",
+            "stock": "unknown",
+            "pix": 28999,
+            "card": 34116,
+            "months": 12,
+            "part": 2843,
+            "archive": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "snv3s-2000g",
+    "cat": "ssd",
+    "brand": "Kingston",
+    "model": "NV3",
+    "variant": "2 TB",
+    "sku": "SNV3S-2000G",
+    "condition": "Novo",
+    "spec": {
+      "Capacidade": "2 TB",
+      "Formato": "M.2 2280",
+      "Protocolo": "NVMe",
+      "Leitura": "6.000 MB/s",
+      "Gravação": "5.000 MB/s"
+    },
+    "offers": [
+      {
+        "id": "br-snv3s-2000g",
+        "store": "Pichau",
+        "url": "https://www.pichau.com.br/ssd-kingston-nv3-2tb-m-2-2280-pcie-nvme-leitura-6000mb-s-gravacao-5000mb-s-snv3s-2000g",
+        "points": [
+          {
+            "at": "2026-12-26T03:56:43Z",
+            "stock": "unknown",
+            "pix": 239999,
+            "card": 282352,
+            "months": 12,
+            "part": 23529,
+            "archive": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "rz04-03240100-r3u1",
+    "cat": "headset",
+    "brand": "Razer",
+    "model": "BlackShark V2 X",
+    "variant": "Preto",
+    "sku": "RZ04-03240100-R3U1",
+    "condition": "Novo",
+    "spec": {
+      "Cor": "Preto"
+    },
+    "offers": [
+      {
+        "id": "br-rz04-03240100-r3u1",
+        "store": "Pichau",
+        "url": "https://www.pichau.com.br/headset-gamer-razer-blackshark-v2-x-multiplataforma-preto-rz04-03240100-r3u1",
+        "points": [
+          {
+            "at": "2026-12-26T03:56:43Z",
+            "stock": "unknown",
+            "pix": 33999,
+            "card": 39999,
+            "months": 12,
+            "part": 3333,
+            "archive": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gv-n4060eagle-oc-8gd",
+    "cat": "gpu",
+    "brand": "Gigabyte",
+    "model": "GeForce RTX 4060",
+    "variant": "Eagle OC",
+    "sku": "GV-N4060EAGLE-OC-8GD",
+    "condition": "Novo",
+    "spec": {
+      "Memória": "8 GB GDDR6",
+      "Barramento": "128 bits"
+    },
+    "offers": [
+      {
+        "id": "br-gv-n4060eagle-oc-8gd",
+        "store": "Pichau",
+        "url": "https://www.pichau.com.br/placa-de-video-gigabyte-geforce-rtx-4060-eagle-oc-8gb-gddr6-128-bit-gv-n4060eagle-oc-8gd",
+        "points": [
+          {
+            "at": "2026-12-26T03:56:43Z",
+            "stock": "unknown",
+            "pix": 249999,
+            "card": 294117,
+            "months": 12,
+            "part": 24510,
+            "archive": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bx8071512400f",
+    "cat": "cpu",
+    "brand": "Intel",
+    "model": "Core i5-12400F",
+    "variant": "LGA1700",
+    "sku": "BX8071512400F",
+    "condition": "Novo",
+    "spec": {
+      "Socket": "LGA1700",
+      "Núcleos": 6,
+      "Threads": 12
+    },
+    "offers": [
+      {
+        "id": "br-bx8071512400f",
+        "store": "Pichau",
+        "url": "https://www.pichau.com.br/processador-intel-core-i5-12400f-6-core-12-threads-2-5ghz-4-4ghz-turbo-cache-18mb-lga1700-bx8071512400f",
+        "points": [
+          {
+            "at": "2026-12-26T03:56:43Z",
+            "stock": "unknown",
+            "pix": 84999,
+            "card": 99999,
+            "months": 12,
+            "part": 8333,
+            "archive": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "rtx-2060-6gb",
+    "cat": "gpu",
+    "brand": "NVIDIA",
+    "model": "GeForce RTX 2060",
+    "variant": "6 GB • referência",
+    "sku": "RTX 2060 6GB",
+    "condition": "Referência",
+    "spec": {
+      "Memória": "6 GB GDDR6"
+    },
+    "offers": [],
+    "source": "https://www.nvidia.com/pt-br/geforce/graphics-cards/compare/"
+  },
+  {
+    "id": "rtx-2060-super-8gb",
+    "cat": "gpu",
+    "brand": "NVIDIA",
+    "model": "GeForce RTX 2060 Super",
+    "variant": "8 GB • referência",
+    "sku": "RTX 2060 Super 8GB",
+    "condition": "Referência",
+    "spec": {
+      "Memória": "8 GB GDDR6"
+    },
+    "offers": [],
+    "source": "https://www.nvidia.com/pt-br/geforce/graphics-cards/compare/"
+  },
+  {
+    "id": "rtx-2070-8gb",
+    "cat": "gpu",
+    "brand": "NVIDIA",
+    "model": "GeForce RTX 2070",
+    "variant": "8 GB • referência",
+    "sku": "RTX 2070 8GB",
+    "condition": "Referência",
+    "spec": {
+      "Memória": "8 GB GDDR6"
+    },
+    "offers": [],
+    "source": "https://www.nvidia.com/pt-br/geforce/graphics-cards/compare/"
+  },
+  {
+    "id": "rtx-2070-super-8gb",
+    "cat": "gpu",
+    "brand": "NVIDIA",
+    "model": "GeForce RTX 2070 Super",
+    "variant": "8 GB • referência",
+    "sku": "RTX 2070 Super 8GB",
+    "condition": "Referência",
+    "spec": {
+      "Memória": "8 GB GDDR6"
+    },
+    "offers": [],
+    "source": "https://www.nvidia.com/pt-br/geforce/graphics-cards/compare/"
+  },
+  {
+    "id": "rtx-2080-8gb",
+    "cat": "gpu",
+    "brand": "NVIDIA",
+    "model": "GeForce RTX 2080",
+    "variant": "8 GB • referência",
+    "sku": "RTX 2080 8GB",
+    "condition": "Referência",
+    "spec": {
+      "Memória": "8 GB GDDR6"
+    },
+    "offers": [],
+    "source": "https://www.nvidia.com/pt-br/geforce/graphics-cards/compare/"
+  },
+  {
+    "id": "rtx-2080-super-8gb",
+    "cat": "gpu",
+    "brand": "NVIDIA",
+    "model": "GeForce RTX 2080 Super",
+    "variant": "8 GB • referência",
+    "sku": "RTX 2080 Super 8GB",
+    "condition": "Referência",
+    "spec": {
+      "Memória": "8 GB GDDR6"
+    },
+    "offers": [],
+    "source": "https://www.nvidia.com/pt-br/geforce/graphics-cards/compare/"
+  },
+  {
+    "id": "rtx-2080-ti-11gb",
+    "cat": "gpu",
+    "brand": "NVIDIA",
+    "model": "GeForce RTX 2080 Ti",
+    "variant": "11 GB • referência",
+    "sku": "RTX 2080 Ti 11GB",
+    "condition": "Referência",
+    "spec": {
+      "Memória": "11 GB GDDR6"
+    },
+    "offers": [],
+    "source": "https://www.nvidia.com/pt-br/geforce/graphics-cards/compare/"
+  },
+  {
+    "id": "rtx-3060-12gb",
+    "cat": "gpu",
+    "brand": "NVIDIA",
+    "model": "GeForce RTX 3060",
+    "variant": "12 GB • referência",
+    "sku": "RTX 3060 12GB",
+    "condition": "Referência",
+    "spec": {
+      "Memória": "12 GB GDDR6"
+    },
+    "offers": [],
+    "source": "https://www.nvidia.com/pt-br/geforce/graphics-cards/compare/"
+  },
+  {
+    "id": "rtx-5050-8gb",
+    "cat": "gpu",
+    "brand": "NVIDIA",
+    "model": "GeForce RTX 5050",
+    "variant": "8 GB • referência",
+    "sku": "RTX 5050 8GB",
+    "condition": "Referência",
+    "spec": {
+      "Memória": "8 GB GDDR6"
+    },
+    "offers": [],
+    "source": "https://www.nvidia.com/pt-br/geforce/graphics-cards/compare/"
+  },
+  {
+    "id": "ryzen-5-3600",
+    "cat": "cpu",
+    "brand": "AMD",
+    "model": "Ryzen 5 3600",
+    "variant": "AM4 • referência",
+    "sku": "Ryzen 5 3600",
+    "condition": "Referência",
+    "spec": {
+      "Socket": "AM4",
+      "Núcleos": 6,
+      "Threads": 12
+    },
+    "offers": [],
+    "source": "https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-3000-series/amd-ryzen-5-3600.html"
   }
 ]

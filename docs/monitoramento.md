@@ -6,7 +6,7 @@ O Radar e a central de alertas leem a API do próprio BuildPC. Uma verificação
 
 Uma pessoa pode escolher o menor preço entre lojas ou fixar um anúncio específico para a mesma variante. Preço à vista e cartão são acompanhados separadamente. A central exibe o valor observado, o objetivo e a diferença. Ao selecionar uma loja específica, essa cotação passa a ser a referência da lista. É possível deixar a meta em branco e acompanhar somente quedas ou reposições. A queda padrão é de 5% e pode ser alterada na lista.
 
-Para testar, abra [MSI B550M-A PRO](https://buildpc-80jadx91r-gui-s-projects5.vercel.app/?p=produto&id=b550m-a-pro), selecione a forma de pagamento e a loja, salve uma meta e abra o sino. Acompanhar um valor já atingido mostra a situação atual. Uma notificação requer uma mudança a partir do acompanhamento.
+Para testar, abra [MSI B550M-A PRO](https://buildpc-liard.vercel.app/?p=produto&id=b550m-a-pro), selecione a forma de pagamento e a loja, salve uma meta e abra o sino. Acompanhar um valor já atingido mostra a situação atual. Uma notificação requer uma mudança a partir do acompanhamento.
 
 ## Como a verificação funciona
 

@@ -20,6 +20,8 @@ import {
 import { type State, type List, type Item, type Product, brl } from '../lib/core';
 export type Route = Record<string, string>;
 export type Context = {
+  favorites: string[];
+  star: (id: string) => void;
   s: State;
   list: List;
   ps: Product[];
@@ -55,6 +57,7 @@ export function Icon({ cat, size = 21 }: { cat: string; size?: number }) {
   return <I size={size} strokeWidth={1.65} />;
 }
 export function Art({ p }: { p: Product }) {
+  if (p.cat === 'pc') return <img alt="" loading="lazy" className="art" src="/box.webp" />;
   return [
     'gpu',
     'cpu',

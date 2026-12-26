@@ -17,8 +17,8 @@ try {
   };
   const offer = {
     id: 'qa',
-    store: 'Teste',
-    url: 'https://example.org/',
+    store: 'Pichau',
+    url: 'https://www.pichau.com.br/test-ui',
     points: [{ at: '2025-01-01T14:00:00Z', pix: 150000, stock: 'in' }],
   };
   await p.route('**/api/feed', (r) =>
