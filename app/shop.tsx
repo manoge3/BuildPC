@@ -34,6 +34,7 @@ import {
   type Pay,
 } from '../lib/core';
 import { tests } from '../lib/compat';
+import { Gallery } from './gallery';
 import { Assembly } from './assembly';
 import { PriceIndex } from './price-index';
 import { Market, Coverage, crossShop } from './market';
@@ -172,6 +173,9 @@ function Card({ p, period = 30 }: { p: Product; period?: number }) {
           go('produto', { id: p.id });
         }}
       >
+        {p.cat === 'pc' && (
+          <img className="pcThumb" src="/studio/tower0.webp" alt="" width={96} height={76} loading="lazy" />
+        )}
         {p.cat !== 'pc' && (
           <div className="artBox">
             <Art p={p} />
@@ -362,6 +366,14 @@ export function Home({ previous, offline }: { previous: State; offline: boolean 
           ['guias', 'Guias de montagem', 'Confira os encaixes antes de comprar.'],
         ].map(([p, t, desc]) => (
           <button key={p} onClick={() => go(p)}>
+            <img
+              className="toolArt"
+              loading="lazy"
+              alt=""
+              width={88}
+              height={68}
+              src={'/studio/' + (p === 'ranking' ? 'snow' : p === 'fps' ? 'pad' : 'inside') + '.webp'}
+            />
             <div>
               <h3>{t}</h3>
               <p>{desc}</p>
@@ -764,10 +776,7 @@ export function Detail({ p }: { p: Product }) {
   return (
     <>
       <div className="product">
-        <div className="panel photo">
-          <Art p={p} />
-          <small>Ilustração da categoria</small>
-        </div>
+        <Gallery p={p} />
         <div className="stack">
           <small>
             {categories[p.cat]} · {p.condition} · {p.sku}

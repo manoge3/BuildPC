@@ -153,6 +153,23 @@ export default function Course() {
     [play, start] = useState(false),
     [warning, warn] = useState(false);
   const [part, name, intro, a, b, c, avoid, safe] = lessons[n];
+  const [map, toggle] = useState(false);
+  const photo = [
+    ['board', 'cpu', 'gpu'],
+    ['studio/tower0', 'board', 'ram'],
+    ['studio/socket', 'board', 'studio/inside'],
+    ['studio/socket', 'cpu', 'cooler'],
+    ['ram', 'board', 'ram'],
+    ['ssd', 'ssd', 'studio/hd'],
+    ['studio/tower2', 'studio/inside', 'studio/fan'],
+    ['studio/inside', 'board', 'studio/tower0'],
+    ['psu', 'studio/tower2', 'studio/inside'],
+    ['board', 'studio/twin', 'gpu'],
+    ['psu', 'studio/inside', 'studio/fan'],
+    ['studio/inside', 'cooler', 'monitor'],
+    ['studio/tower0', 'board', 'monitor'],
+    ['ssd', 'studio/hd', 'studio/tower1'],
+  ][n][step];
   useEffect(() => {
     try {
       const v = JSON.parse(localStorage.getItem(key) || '[]');
@@ -189,15 +206,37 @@ export default function Course() {
             ))}
           </select>
         </label>
-        <Diagram
-          key={n + '-' + step}
-          play={play}
-          items={[...new Set(lessons.slice(0, n + 1).map((l) => l[0]))]}
-          selected={part}
-          select={(k) => go(lessons.findIndex((l) => l[0] === k))}
-        />
+        <div className="modes">
+          <button aria-pressed={!map} onClick={() => toggle(false)}>
+            Peça em foco
+          </button>
+          <button aria-pressed={map} onClick={() => toggle(true)}>
+            Localização
+          </button>
+        </div>
+        {!map ? (
+          <div className="lessonArt">
+            <img
+              width={512}
+              height={330}
+              src={'/' + photo + '.webp'}
+              key={n + '-' + step}
+              alt={'Ilustração do passo ' + (step + 1) + ' · ' + name}
+            />
+          </div>
+        ) : (
+          <Diagram
+            key={n + '-' + step}
+            play={play}
+            items={[...new Set(lessons.slice(0, n + 1).map((l) => l[0]))]}
+            selected={part}
+            select={(k) => go(lessons.findIndex((l) => l[0] === k))}
+          />
+        )}
         <small>
-          Esquema de localização, sem escala. Selecione uma peça para abrir a primeira aula relacionada.
+          {map
+            ? 'Esquema sem escala. Selecione uma peça para abrir a primeira aula relacionada.'
+            : 'Ilustração de referência. Confira a posição no diagrama de localização.'}
         </small>
         <div className="actions">
           <button
