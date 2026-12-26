@@ -19,7 +19,8 @@ export function proxy(request: NextRequest) {
     "connect-src 'self'" + (dev ? ' ws: wss:' : ''),
   ].join('; ');
   const headers = new Headers(request.headers);
-  headers.set('Content-Security-Policy', policy);headers.set('x-nonce',nonce);
+  headers.set('Content-Security-Policy', policy);
+  headers.set('x-nonce', nonce);
   const response = NextResponse.next({ request: { headers } });
   response.headers.set('Content-Security-Policy', policy);
   response.headers.set('Cache-Control', 'private, no-store');

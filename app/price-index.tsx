@@ -46,12 +46,13 @@ export function PriceIndex({ rows }: { rows: Product[] }) {
       </div>
       <div aria-live="polite">
         {products.map((p) => {
-          const best=quote(p,undefined,payment);
+          const best = quote(p, undefined, payment);
           const shop =
-            p.offers.find((o) => best !== undefined && quote(p, o.id,payment) === best) ??
+            p.offers.find((o) => best !== undefined && quote(p, o.id, payment) === best) ??
             p.offers.find((o) => quote(p, o.id, 'card') !== undefined) ??
             p.offers[0];
-          const pix=quote(p,shop.id);const saved = list.items.some((i) => i.id === p.id);
+          const pix = quote(p, shop.id);
+          const saved = list.items.some((i) => i.id === p.id);
           const price = quote(p, shop.id, 'card');
           return (
             <article key={p.id} className="price-row">
@@ -69,6 +70,7 @@ export function PriceIndex({ rows }: { rows: Product[] }) {
                 </span>
                 <span className="store">
                   {shop.store}
+                  {latest(shop).archive ? ' · arquivo' : ''}
                   <small>{stamp(latest(shop).at)}</small>
                 </span>
                 <span className="credit">
@@ -92,7 +94,10 @@ export function PriceIndex({ rows }: { rows: Product[] }) {
         })}
       </div>
       <div className="split ledger-foot">
-        <small>Menor valor observado em {payment==='pix'?'Pix':'cartão'}. Ambos os preços são da mesma loja. Frete à parte.</small>
+        <small>
+          Menor valor observado em {payment === 'pix' ? 'Pix' : 'cartão'}. Ambos os preços são da mesma loja.
+          Frete à parte.
+        </small>
         <button className="link" onClick={() => go('explorar', filter ? { cat: filter } : {})}>
           {filter ? 'Ver categoria' : 'Ver catálogo'} <ArrowRight size={16} />
         </button>

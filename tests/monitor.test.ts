@@ -7,8 +7,17 @@ function point(day: number, pix?: number, stock = 'in', card?: number): Point {
   return { at: '2025-08-' + String(day).padStart(2, '0') + 'T13:12:00Z', pix, card, stock };
 }
 function product(points: Point[], other?: Point[]): Product {
-  const p: Product = { ...base[0], offers: [{ id: 'shop-a', store: 'Pichau', url:'https://www.pichau.com.br/a', points }] };
-  if (other) p.offers.push({ id: 'shop-b', store: 'TerabyteShop', url:'https://www.terabyteshop.com.br/b', points: other });
+  const p: Product = {
+    ...base[0],
+    offers: [{ id: 'shop-a', store: 'Pichau', url: 'https://www.pichau.com.br/a', points }],
+  };
+  if (other)
+    p.offers.push({
+      id: 'shop-b',
+      store: 'TerabyteShop',
+      url: 'https://www.terabyteshop.com.br/b',
+      points: other,
+    });
   return p;
 }
 function watch(p: Product, settings: Partial<State['lists'][number]['items'][number]> = {}): State {
@@ -40,7 +49,7 @@ test('Um instante compartilhado por duas lojas gera um único aviso pelo menor p
   p.offers[1].points.push(point(2, 95000));
   const { alerts } = reconcile(s, [p]);
   assert.equal(alerts.length, 1);
-  assert.equal(alerts[0].store, 'B');
+  assert.equal(alerts[0].store, 'TerabyteShop');
   assert.equal(alerts[0].amount, 95000);
 });
 test('Uma oferta fixada no cartão ignora queda de Pix ou de outra loja', () => {

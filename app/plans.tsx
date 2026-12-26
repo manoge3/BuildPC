@@ -1,5 +1,9 @@
 'use client';
 import { useState } from 'react';
+import dynamic from 'next/dynamic';
+const Course = dynamic(() => import('./course'));
+import { Viewer } from './viewer';
+import { PlanTools } from './share';
 import { Upgrade } from './upgrade';
 import { ArrowRight, ArrowUpRight, Trash2, Plus, ChevronRight } from 'lucide-react';
 import {
@@ -15,7 +19,7 @@ import {
 } from '../lib/core';
 import { check, lookup, labSource, tests } from '../lib/compat';
 import { usePC, Art, Head, Money, Stat, Pick } from './context';
-const parts = ['cpu', 'gpu', 'board', 'ram', 'ssd', 'psu', 'box', 'cooler', 'monitor'];
+const parts = ['cpu', 'gpu', 'board', 'ram', 'ssd', 'psu', 'box', 'cooler', 'monitor', 'fan', 'hd'];
 function ProductSelect({
   cat,
   id,
@@ -68,7 +72,9 @@ function Row({ p, i }: { p: Product; i: Item }) {
     alternatives: [...alternatives.filter((x) => x !== choice), p.id],
   };
   const scenario = { ...list, items: list.items.map((x) => (x.id === p.id ? replacement : x)) };
-  const issues = other ? check(scenario, ps).filter((x) => x.type !== 'Pendente') : [];
+  const issues = other
+    ? check(scenario, ps).filter((x) => x.type !== 'Pendente' && x.type !== 'Conferido')
+    : [];
   return (
     <div className="panel stack entry">
       <div className="split">
@@ -284,11 +290,26 @@ export function Plans({ builder }: { builder: boolean }) {
   const t = totals(list, ps),
     issues = check(list, ps, bios),
     [copy, duplicate] = useState(false);
+  const [focus, select] = useState('board'),
+    [swap, request] = useState<{ p: Product; id: string }>();
+  const installed = parts.filter(
+    (c) => c !== 'monitor' && list.items.some((i) => ps.some((p) => p.id === i.id && p.cat === c)),
+  );
+  function add(p: Product) {
+    select(p.cat);
+    const before = list.items.find((i) => ps.some((t) => t.cat === p.cat && t.id === i.id));
+    if (before && before.id !== p.id && !['ram', 'ssd', 'fan', 'hd', 'monitor'].includes(p.cat)) {
+      request({ p, id: before.id });
+      return;
+    }
+    request(undefined);
+    if (!list.items.some((i) => i.id === p.id)) save(p);
+  }
   const high = ['Alta', 'Normal', 'Baixa'];
   return (
     <>
       <Head
-        title={builder ? 'Montar PC' : 'Minha Lista'}
+        title={builder ? 'Montar PC' : 'Meus PCs'}
         sub={
           builder
             ? 'Comece pelo que você já tem. Duplique a montagem para testar um upgrade.'
@@ -314,6 +335,7 @@ export function Plans({ builder }: { builder: boolean }) {
           Abrir FPS Lab
         </button>
       </div>
+      <PlanTools key={list.id} />
       <details className="mb-5">
         <summary>Nova lista ou cópia</summary>
         <form
@@ -341,6 +363,119 @@ export function Plans({ builder }: { builder: boolean }) {
           <button className="btn">Criar lista</button>
         </form>
       </details>
+      {builder && (
+        <div className="workbench">
+          <Viewer items={installed} selected={focus} select={select} />
+          <div className="slots">
+            <div className="split">
+              <h2>Componentes</h2>
+              <button className="link" onClick={() => go('guias')}>
+                Aprender a montar
+              </button>
+            </div>
+            {!list.items.length && !demo && (
+              <details className="smart">
+                <summary>Começar com uma sugestão</summary>
+                {(
+                  [
+                    ['Base AM4 · DDR4', '100-100000927box', 'b550m-a-pro', 'kvr32n22s8-16'],
+                    [
+                      'Base AM5 · DDR5',
+                      '100-100001015box-br',
+                      'b650m-gaming-wifi-rev-1-0',
+                      'kf556c40bbk2-16',
+                    ],
+                  ] as const
+                ).map(([name, ...ids]) => (
+                  <button
+                    key={name}
+                    className="line w-full"
+                    onClick={() =>
+                      edit({ items: ids.map((id) => ({ id, qty: 1, status: 'Quero comprar' })) })
+                    }
+                  >
+                    {name}
+                    <span>
+                      {brl(ids.reduce((s, id) => s + (quote(ps.find((p) => p.id === id)) ?? 0), 0))} · 3 peças
+                    </span>
+                  </button>
+                ))}
+                <small>
+                  Sugestão parcial de CPU, placa e RAM. Verifique a BIOS. Confira peças restantes e a
+                  necessidade de GPU dedicada.
+                </small>
+              </details>
+            )}
+            {parts.map((cat) => {
+              const currents = ps.filter((p) => p.cat === cat && list.items.some((i) => i.id === p.id));
+              const selected = currents[0];
+              return (
+                <div className={'slot ' + (focus === cat ? 'chosen' : '')} key={cat}>
+                  <button onClick={() => select(cat)} aria-pressed={focus === cat}>
+                    <span>{selected ? '✓' : '+'}</span>
+                    {categories[cat]}
+                  </button>
+                  <div className="fitChoice">
+                    <select
+                      aria-label={'Escolher ' + categories[cat]}
+                      value={selected?.id ?? ''}
+                      onChange={(e) => {
+                        const p = ps.find((p) => p.id === e.target.value);
+                        if (p) add(p);
+                      }}
+                    >
+                      <option value="" disabled>
+                        Selecionar
+                      </option>
+                      {ps
+                        .filter((p) => p.cat === cat)
+                        .map((p) => (
+                          <option value={p.id} key={p.id}>
+                            {title(p)} · {brl(quote(p))}
+                          </option>
+                        ))}
+                    </select>
+                  </div>
+                  {currents.length > 1 && <small>{currents.length} modelos na lista</small>}
+                  {swap?.p.cat === cat && list.items.some((i) => i.id === swap.id) && (
+                    <div className="insight">
+                      <p>
+                        Substituir por {title(swap.p)}? A peça antiga vira alternativa e sai do total.
+                        Duplique o PC antes para manter os valores pagos e as metas.
+                      </p>
+                      <div className="actions">
+                        <button
+                          className="btn primary"
+                          onClick={() => {
+                            edit({
+                              items: list.items.map((i) =>
+                                i.id === swap.id
+                                  ? { id: swap.p.id, status: 'Quero comprar', qty: 1, alternatives: [i.id] }
+                                  : i,
+                              ),
+                            });
+                            request(undefined);
+                          }}
+                        >
+                          Trocar peça
+                        </button>
+                        <button className="link" onClick={() => request(undefined)}>
+                          Cancelar
+                        </button>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+            <div className="split mt-4">
+              <b>{t.unknown ? 'Subtotal conhecido' : 'Total de peças'}</b>
+              <b>{brl(t.total)}</b>
+            </div>
+            <small>Últimas referências sem frete. Confira cada oferta antes de comprar.</small>
+          </div>
+        </div>
+      )}
       <div className="panel stack mb-5">
         <div className="stats">
           <Stat label={'Configuração' + (t.unknown ? ' parcial' : '')} n={t.total} />
@@ -368,31 +503,6 @@ export function Plans({ builder }: { builder: boolean }) {
       {builder && (
         <div className="stack">
           <div className="panel stack">
-            <h2>Componentes</h2>
-            <div className="fields">
-              {parts.map((cat) => (
-                <ProductSelect
-                  key={cat}
-                  cat={cat}
-                  id=""
-                  placeholder="Adicionar"
-                  set={(id) => {
-                    const p = ps.find((x) => x.id === id);
-                    if (p) save(p);
-                  }}
-                />
-              ))}
-            </div>
-            {!demo && (
-              <p>
-                Algumas categorias ainda não têm peças verificadas.{' '}
-                <a className="mint" href="/?demo=1&p=montar">
-                  Testar uma montagem fictícia
-                </a>
-              </p>
-            )}
-          </div>
-          <div className="panel stack">
             <h2>Compatibilidade</h2>
             <label>
               Versão numérica da BIOS, se aplicável
@@ -405,12 +515,17 @@ export function Plans({ builder }: { builder: boolean }) {
             </label>
             {issues.map((i, n) => (
               <div key={n} className="issue">
-                <b className={i.type === 'Pendente' ? '' : 'warn'}>{i.type}</b>
+                <b className={i.type === 'Pendente' ? '' : i.type === 'Conferido' ? 'mint' : 'warn'}>
+                  {i.type}
+                </b>
                 <p>{i.text}</p>
               </div>
             ))}
             {!issues.length && (
-              <p>Sem conflitos nas verificações disponíveis. Confirme a revisão e as medidas nos manuais.</p>
+              <p>
+                Adicione componentes relacionados para conferir encaixes. A montagem sempre depende da revisão
+                e dos manuais.
+              </p>
             )}
           </div>
           <Prebuilt list={list} />
@@ -443,12 +558,12 @@ export function Plans({ builder }: { builder: boolean }) {
   );
 }
 export function Lab() {
-  const { list, ps, demo,r:route } = usePC();
+  const { list, ps, demo, r: route } = usePC();
   const current = (cat: string) => ps.find((p) => p.cat === cat && list.items.some((i) => i.id === p.id));
   const [cpu, c] = useState(current('cpu')?.id ?? ''),
     [gpu, g] = useState(current('gpu')?.id ?? ps.find((p) => p.cat === 'gpu')?.id ?? ''),
     [ram, m] = useState(current('ram')?.id ?? '');
-  const [game, j] = useState(tests.find(t=>t.game===route.game)?.game??'Cyberpunk 2077'),
+  const [game, j] = useState(tests.find((t) => t.game === route.game)?.game ?? 'Cyberpunk 2077'),
     [res, r] = useState('1080p'),
     [quality, q] = useState('Preset da fonte'),
     [rt, t] = useState('Desligado'),
@@ -458,7 +573,7 @@ export function Lab() {
     [goal, set] = useState(75);
   const model = ps.find((p) => p.id === gpu)?.model ?? '',
     ref = quality === 'Preset da fonte' ? lookup(model, game, res, rt, scale, fg) : undefined;
-  const series=tests.filter(t=>t.game===game&&t.rt===rt&&t.scale===scale)
+  const series = tests.filter((t) => t.game === game && t.rt === rt && t.scale === scale);
   const hz = Number(current('monitor')?.spec.Hz);
   return (
     <>
@@ -476,7 +591,7 @@ export function Lab() {
           v={game}
           set={j}
           values={[
-            ...new Set(tests.map(t=>t.game)),
+            ...new Set(tests.map((t) => t.game)),
             'CS2',
             'Valorant',
             'Fortnite',
@@ -493,7 +608,12 @@ export function Lab() {
           values={['Preset da fonte', 'Baixa', 'Média', 'Alta', 'Ultra']}
         />
         <Pick label="Ray tracing" v={rt} set={t} values={['Desligado', 'Ligado']} />
-        <Pick label="Upscaling" v={scale} set={u} values={[...new Set(tests.map(t=>t.scale)),'Nativo']} />
+        <Pick
+          label="Upscaling"
+          v={scale}
+          set={u}
+          values={[...new Set(tests.map((t) => t.scale)), 'Nativo']}
+        />
         <Pick label="Geração de quadros" v={fg} set={f} values={['Desligada', 'Ligada']} />
         <label>
           Meta de FPS
@@ -515,13 +635,28 @@ export function Lab() {
         </p>
         {!demo && (
           <div className="panel stack">
-<h3>{ref?'Referência da GPU':'Bancada de referência'} · {game}</h3>
- {series.length?<p>Full HD · {scale} · {rt==='Ligado'?'ray tracing':'rasterização'} · sem geração de quadros. Selecione o preset da fonte e a mesma técnica para localizar sua GPU. O processador e a memória do seu PC podem alterar o resultado.</p>:<p>Sem dados para esta técnica. Consulte outro jogo ou altere o ray tracing e o upscaling.</p>}
- {series.length>0&&<a className="link" href={series[0].source} target="_blank" rel="noreferrer">ComputerBase · gráficos e metodologia <ArrowUpRight size={16}/></a>}
- {series.map(test=>(
+            <h3>
+              {ref ? 'Referência da GPU' : 'Bancada de referência'} · {game}
+            </h3>
+            {series.length ? (
+              <p>
+                Full HD · {scale} · {rt === 'Ligado' ? 'ray tracing' : 'rasterização'} · sem geração de
+                quadros. Selecione o preset da fonte e a mesma técnica para localizar sua GPU. O processador e
+                a memória do seu PC podem alterar o resultado.
+              </p>
+            ) : (
+              <p>Sem dados para esta técnica. Consulte outro jogo ou altere o ray tracing e o upscaling.</p>
+            )}
+            {series.length > 0 && (
+              <a className="link" href={series[0].source} target="_blank" rel="noreferrer">
+                ComputerBase · gráficos e metodologia <ArrowUpRight size={16} />
+              </a>
+            )}
+            {series.map((test) => (
               <div key={test.gpu} className="offer stack">
                 <b>
-                  {test.gpu} · {test.gpu.endsWith('3060')?'12':'8'} GB · {test.scale}{ref===test?' · GPU selecionada':''}
+                  {test.gpu} · {test.gpu.endsWith('3060') ? '12' : '8'} GB · {test.scale}
+                  {ref === test ? ' · GPU selecionada' : ''}
                 </b>
                 <div className="stats">
                   <Stat label="FPS médio" n={test.avg.toLocaleString('pt-BR')} />
@@ -549,7 +684,11 @@ export function Guides() {
   const { go } = usePC();
   return (
     <>
-      <Head title="Guias de montagem" sub="Três verificações antes de fechar a compra." />
+      <Head
+        title="Aprenda a montar seu próprio PC — do zero"
+        sub="Use o manual exato das suas peças. Desconecte a energia antes de instalar ou ajustar componentes."
+      />
+      <Course />
       <div className="stack">
         {[
           [

@@ -10,69 +10,192 @@ export function check(list: List, ps: Product[], bios?: number) {
     cool = get('cooler'),
     ssd = get('ssd');
   const issues: { type: string; text: string }[] = [];
+  const has = (cat: string) => rows.some((r) => r.p?.cat === cat);
+  const warn = (type: string, text: string) => issues.push({ type, text });
   const test = (
     a: unknown,
     b: unknown,
-    msg: string,
-    ok = (a: unknown, b: unknown) => a === b,
-    kind = 'Incompatível',
+    why: string,
+    pass: string,
+    op: (x: string, y: string) => boolean = (x, y) => x === y,
+    fail = 'Incompatível',
   ) => {
-    if (a == null || b == null) issues.push({ type: 'Pendente', text: msg });
-    else if (!ok(a, b)) issues.push({ type: kind, text: msg + ' (' + a + ' / ' + b + ')' });
+    if (a == null || b == null) warn('Pendente', why);
+    else if (!op(String(a), String(b))) warn(fail, why + ' (' + a + ' / ' + b + ')');
+    else warn('Conferido', pass + ' · ' + a + (a === b ? '' : ' / ' + b));
   };
-  const fits = (a: unknown, b: unknown) => Number(a) <= Number(b);
-  test(cpu.Socket, board.Socket, 'Confira o socket da CPU e da placa-mãe.');
-  test(cpu.Chipset, board.Chipset, 'Consulte a lista de CPUs do chipset.');
-  test(
-    cpu.BIOS,
-    bios,
-    'Verifique a versão mínima da BIOS antes de instalar a CPU.',
-    fits,
-    'Atualização necessária',
-  );
-  const ram = rows.filter((x) => x.p?.cat === 'ram');
-  for (const r of ram.length ? ram : [undefined])
-    test(r?.p?.spec.RAM, board.RAM, 'Use memória do mesmo padrão da placa-mãe.');
-  if (cpu.RAM) test(cpu.RAM, board.RAM, 'Confira o controlador de memória do processador.');
-  test(
-    ram.length && ram.every((r) => r.p?.spec.GB)
-      ? ram.reduce((a, x) => a + Number(x.p!.spec.GB) * x.qty, 0)
-      : undefined,
-    board.Máximo,
-    'Confira o limite de memória em GB e os slots disponíveis.',
-    fits,
-  );
-  test(board.Formato, box.Formatos, 'Confira o formato aceito pelo gabinete.', (a, b) =>
-    String(b).split(',').includes(String(a)),
-  );
-  test(gpu.Comprimento, box.Limite, 'Confira o comprimento da GPU e o espaço em mm.', fits);
-  test(gpu.Fonte, psu.Potência, 'Compare os watts recomendados para a GPU com a potência da fonte.', fits);
-  test(gpu.Conector, psu.Conector, 'Verifique os cabos de alimentação da GPU.');
-  test(cpu.Socket, cool.Socket, 'Confira a fixação do cooler.', (a, b) =>
-    String(b).split(',').includes(String(a)),
-  );
-  test(cpu.Consumo, cool.Capacidade, 'Confira a capacidade térmica da refrigeração.', fits);
-  if (String(ssd.Formato).includes('M.2'))
+  const fits = (a: string, b: string) => Number(a) <= Number(b);
+  const includes = (a: string, b: string) =>
+    b
+      .split(',')
+      .map((s) => s.trim())
+      .includes(a);
+  if (has('cpu') && has('board')) {
+    test(cpu.Socket, board.Socket, 'Escolha CPU e placa com o mesmo socket.', 'Socket');
+    if (cpu.Chipset)
+      test(board.Chipset, cpu.Chipset, 'Confira o chipset na lista do fabricante.', 'Chipset', includes);
     test(
-      ssd.Protocolo,
-      board['M.2'],
-      'Verifique o protocolo e o tamanho do slot M.2.',
-      (a, b) => String(b).includes(String(a)) && String(b).includes(String(ssd.Formato).split(' ')[1]),
+      cpu.BIOS,
+      bios,
+      'Confira a versão mínima da BIOS e o modelo da CPU na lista de suporte da placa.',
+      'Versão numérica de BIOS',
+      fits,
+      'Atualização necessária',
     );
-  for (const cat of ['cpu', 'board', 'gpu', 'box', 'psu'])
+    if (cpu.RAM) test(cpu.RAM, board.RAM, 'Confira o controlador de memória da CPU.', 'Controlador');
+  }
+  if (has('board') && board.Revisão) warn('Condicional', String(board.Revisão));
+  const memory = rows.filter((r) => r.p?.cat === 'ram');
+  if (memory.length && has('board')) {
+    for (const m of memory)
+      test(m.p?.spec.RAM, board.RAM, 'Troque o kit pelo padrão DDR da placa.', 'Tipo da memória');
+    const total = (field: 'GB' | 'Kit') =>
+      memory.reduce<number | undefined>((a, m) => {
+        const v = field === 'GB' ? Number(m.p?.spec.GB) : parseInt(String(m.p?.spec.Kit));
+        return a == null || !v ? undefined : a + v * m.qty;
+      }, 0);
+    test(
+      total('GB'),
+      board.Máximo,
+      'Reduza a capacidade ou escolha outra placa.',
+      'Capacidade de RAM em GB',
+      fits,
+    );
+    test(total('Kit'), board.Slots, 'Confira o número de módulos e slots.', 'Módulos e slots', fits);
+    if (memory.length > 1)
+      warn(
+        'Condicional',
+        'Kits diferentes podem exigir configuração de frequência e testes de estabilidade.',
+      );
+  }
+  if (has('board') && has('box'))
+    test(
+      board.Formato,
+      box.Formatos,
+      'Escolha um gabinete que aceite o formato da placa.',
+      'Formato da placa',
+      includes,
+    );
+  if (has('gpu') && has('box'))
+    test(
+      gpu.Comprimento,
+      box.Limite,
+      'Confira o comprimento da GPU e o espaço livre após instalar ventoinhas.',
+      'Comprimento da GPU em mm',
+      fits,
+    );
+  if (has('gpu') && has('psu')) {
+    test(
+      gpu.Fonte,
+      psu.Potência,
+      'Confira a potência recomendada para o sistema e a carga total.',
+      'Recomendação de potência em W',
+      fits,
+      'Condicional',
+    );
+    test(
+      gpu.Conector,
+      psu.Conector,
+      'Confira na fonte o tipo e a quantidade de conectores da GPU.',
+      'Conector de energia',
+      includes,
+      'Condicional',
+    );
+  }
+  if (has('cpu') && has('cooler')) {
+    test(cpu.Socket, cool.Socket, 'Confira a fixação do cooler.', 'Encaixe do cooler', includes);
+    test(
+      cpu.Consumo,
+      cool.Capacidade,
+      'Confira se o cooler dissipa o calor em carga sustentada.',
+      'Capacidade térmica',
+      fits,
+      'Condicional',
+    );
+  }
+  if (has('cooler') && has('box')) {
+    if (cool.Radiador) {
+      test(
+        cool.Radiador,
+        box.Radiador,
+        'Verifique o tamanho máximo de radiador do gabinete.',
+        'Limite do radiador em mm',
+        fits,
+      );
+      warn('Condicional', 'Confirme furação, espessura e espaço para RAM e GPU na posição escolhida.');
+    } else
+      test(
+        cool.Altura,
+        box['Altura máxima'],
+        'Confira a altura do cooler com o painel fechado.',
+        'Altura em mm',
+        fits,
+      );
+  }
+  if (has('board')) {
+    const m2 = rows.filter((r) => r.p?.cat === 'ssd' && String(r.p.spec.Formato).includes('M.2'));
+    if (m2.length) {
+      for (const m of m2)
+        test(
+          m.p?.spec.Protocolo,
+          board['M.2'],
+          'Confira protocolo e tamanho do slot M.2.',
+          'Protocolo M.2',
+          (a, b) => b.includes(a) && b.includes(String(m.p!.spec.Formato).split(' ')[1]),
+          'Condicional',
+        );
+      test(
+        m2.reduce((n, m) => n + m.qty, 0),
+        board.NVMe,
+        'Confira a quantidade de slots NVMe.',
+        'Unidades e slots NVMe',
+        fits,
+      );
+      warn(
+        'Condicional',
+        'A CPU e a ocupação dos slots podem desativar portas SATA ou dividir pistas PCIe. Consulte o diagrama da placa.',
+      );
+    }
+    const sata = rows.filter((r) => String(r.p?.spec.Protocolo).includes('SATA'));
+    if (sata.length)
+      test(
+        sata.reduce((n, m) => n + m.qty, 0),
+        board.SATA,
+        'Verifique portas e cabos SATA livres.',
+        'Portas SATA',
+        fits,
+      );
+    if (has('fan'))
+      warn('Pendente', 'Confira a corrente máxima dos conectores de ventoinha e a alimentação do hub.');
+  }
+  if (has('pc'))
+    warn(
+      'Condicional',
+      'O computador pronto entra inteiro no total. Separe-o em outra lista para comparar as compras.',
+    );
+  for (const cat of ['cpu', 'gpu', 'board', 'psu', 'box', 'cooler']) {
     if (rows.filter((r) => r.p?.cat === cat).reduce((a, r) => a + r.qty, 0) > 1)
-      issues.push({ type: 'Pendente', text: 'Há peças repetidas. Mova as opções extras para alternativas.' });
+      warn('Pendente', 'Há componentes repetidos. Use alternativas para comparar sem somar.');
+  }
   return issues;
 }
 export const labSource =
   'https://www.computerbase.de/artikel/grafikkarten/rtx-5060-rtx-4060-rtx-3060-rx-7600-b580-rx-9060-xt-test.97078/seite-5';
-import scenarios from './benchmarks.json'
-export const tests=scenarios.flatMap(group=>group.values.map(([model,mode,avg,low])=>({
- gpu:String(model),game:group.game,rt:group.rt,scale:mode+' Quality',avg:Number(avg),low:Number(low),source:labSource.replace('seite-5','seite-'+group.page)
-})))
-export function lookup(model: string,game:string,res:string,rt:string,scale:string,fg:string){
- if(res!=='1080p'||fg!=='Desligada')return
- return tests.find(t=>t.game===game&&t.gpu===model&&t.rt===rt&&t.scale===scale)
+import scenarios from './benchmarks.json';
+export const tests = scenarios.flatMap((group) =>
+  group.values.map(([model, mode, avg, low]) => ({
+    gpu: String(model),
+    game: group.game,
+    rt: group.rt,
+    scale: mode + ' Quality',
+    avg: Number(avg),
+    low: Number(low),
+    source: labSource.replace('seite-5', 'seite-' + group.page),
+  })),
+);
+export function lookup(model: string, game: string, res: string, rt: string, scale: string, fg: string) {
+  if (res !== '1080p' || fg !== 'Desligada') return;
+  return tests.find((t) => t.game === game && t.gpu === model && t.rt === rt && t.scale === scale);
 }
 export function perFrame(cost: number, gain?: number) {
   return gain && gain > 0 && cost > 0 ? Math.round(cost / gain) : undefined;

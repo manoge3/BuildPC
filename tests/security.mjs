@@ -82,7 +82,7 @@ for (const engine of [chromium, firefox, webkit]) {
     if (engine === chromium) await p.screenshot({ path: 'evidence/montada.png' });
     await btn('Separar as camadas da placa de vídeo').click();
     await p.setViewportSize({ width: 390, height: 844 });
-    await p.locator('.ledger').getByRole('button',{name:'Processadores'}).click();
+    await p.locator('.ledger').getByRole('button', { name: 'Processadores' }).click();
     const prices = p.locator('.ledger');
     await prices.getByRole('button', { name: 'Cartão', exact: true }).click();
     assert.ok(await prices.locator('.credit').first().isVisible());

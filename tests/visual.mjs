@@ -6,15 +6,19 @@ const url = process.env.TEST_URL ?? 'http://127.0.0.1:4100';
 const sizes = [
   [320, 568],
   [360, 800],
-  [375,667], [390, 844],
+  [375, 667],
+  [390, 844],
   [430, 932],
   [768, 1024],
   [1024, 768],
-  [1280,720],[1366, 768],
+  [1280, 720],
+  [1366, 768],
   [1440, 900],
   [1920, 1080],
   [2560, 1440],
-  [3440,1440],[3840,2160],[844, 390],
+  [3440, 1440],
+  [3840, 2160],
+  [844, 390],
 ];
 const report = [],
   errors = [];
@@ -112,7 +116,7 @@ for (const engine of process.env.QUICK ? [chromium] : [chromium, firefox, webkit
     await click('Peças');
     await p.getByRole('combobox', { name: 'Categoria', exact: true }).selectOption('gpu');
     await p.getByRole('button', { name: /Comparar Galax/ }).tap();
-    await p.getByRole('button', { name: /Comparar ASRock/ }).tap();
+    await p.getByRole('button', { name: /Comparar ASRock Radeon RX 7600/ }).tap();
     await click('Comparar 2');
     await p.getByText('Mostrar apenas diferenças').click();
     await check('comparar');

@@ -1,5 +1,5 @@
 import { z } from 'zod';
-z.config({jitless:true})
+z.config({ jitless: true });
 import { categories } from './core';
 const label = z.string().trim().min(1).max(180);
 const id = z
@@ -12,7 +12,7 @@ const url = z.url({ protocol: /^https$/ }).refine((s) => !new URL(s).username &&
 export const point = z
   .strictObject({
     at: date.refine((d) => Date.parse(d) <= Date.now() + 60000),
-    archive:z.boolean().optional(),
+    archive: z.boolean().optional(),
     pix: cents.positive().optional(),
     card: cents.positive().optional(),
     part: cents.positive().optional(),
@@ -56,11 +56,25 @@ const product = z.strictObject({
   model: label,
   variant: label,
   sku: label,
-  condition: z.enum(['Novo', 'Usado', 'Recondicionado','Referência']),
+  condition: z.enum(['Novo', 'Usado', 'Recondicionado', 'Referência']),
   warranty: z.int().min(0).max(600).optional(),
-  spec: z.record(label.refine(s=>!["__proto__","prototype","constructor"].includes(s)), z.union([label, z.number().nonnegative()])),
-  source:url.refine(s=>['www.nvidia.com','www.amd.com','www.gigabyte.com','br.msi.com','www.deepcool.com','www.pichau.com.br'].includes(new URL(s).host)).optional(),
-  offers:z.array(offer).max(100),
+  spec: z.record(
+    label.refine((s) => !['__proto__', 'prototype', 'constructor'].includes(s)),
+    z.union([label, z.number().nonnegative()]),
+  ),
+  source: url
+    .refine((s) =>
+      [
+        'www.nvidia.com',
+        'www.amd.com',
+        'www.gigabyte.com',
+        'br.msi.com',
+        'www.deepcool.com',
+        'www.pichau.com.br',
+      ].includes(new URL(s).host),
+    )
+    .optional(),
+  offers: z.array(offer).max(100),
 });
 export const feed = z
   .array(product)
@@ -72,7 +86,20 @@ export const feed = z
       skus = new Set<string>();
     for (const p of rows) {
       const identity = JSON.stringify([p.brand.toLowerCase(), p.sku.toUpperCase(), p.condition, p.warranty]);
-      if ((!p.offers.length&&!p.source)||ids.has(p.id) || skus.has(identity) || p.offers.some((o) => offers.has(o.id) || !offers.add(o.id)))
+      for (const o of p.offers)
+        for (const t of o.points) {
+          if (
+            (t.part != null && (!t.months || !t.card || Math.abs(t.card - t.months * t.part) > t.months)) ||
+            (t.archive && t.stock === 'in')
+          )
+            ctx.addIssue({ code: 'custom', message: 'Revisar prazo, estoque ou total em ' + o.id });
+        }
+      if (
+        (!p.offers.length && !p.source) ||
+        ids.has(p.id) ||
+        skus.has(identity) ||
+        p.offers.some((o) => offers.has(o.id) || !offers.add(o.id))
+      )
         ctx.addIssue({ code: 'custom', message: 'Identidade ambígua. Revisar ' + p.id });
       for (const k of ['GB', 'Potência', 'Comprimento', 'Máximo', 'Consumo', 'Hz', 'Limite', 'Fonte'])
         if (k in p.spec && typeof p.spec[k] !== 'number')
@@ -139,15 +166,15 @@ export const localState = z
       )
       .max(300),
   })
-  .refine(
-    (s) =>
-      s.lists.some((l) => l.id === s.active),
-  );
+  .refine((s) => s.lists.some((l) => l.id === s.active));
 
-export const state=localState.refine(s=>s.lists.every(l=>l.items.every(i=>!i.id.startsWith("demo-"))))
+export const state = localState.refine((s) =>
+  s.lists.every((l) => l.items.every((i) => !i.id.startsWith('demo-'))),
+);
 // Only display retail links for a reviewed store and its exact public origin.
 const shops = new Map([
-  ['KaBuM!', 'https://www.kabum.com.br'],['Pichau', 'https://www.pichau.com.br'],
+  ['KaBuM!', 'https://www.kabum.com.br'],
+  ['Pichau', 'https://www.pichau.com.br'],
   ['TerabyteShop', 'https://www.terabyteshop.com.br'],
 ]);
 export const publicFeed = feed.refine((products) =>
