@@ -56,8 +56,23 @@ export function Icon({ cat, size = 21 }: { cat: string; size?: number }) {
   const I = icons[cat] ?? Layers;
   return <I size={size} strokeWidth={1.65} />;
 }
-export function Art({ p }: { p: Product }) {
-  if (p.cat === 'pc') return <img alt="" loading="lazy" className="art" src="/box.webp" />;
+const specialized: Record<string, string> = {
+  'hv-h2002wp': 'lilac',
+  '683l9aa': 'carbon',
+  'rz04-03240100-r3u1': 'carbon',
+  '90-ga4uzz-00uanf': 'snow',
+  '90-ga41zz-00uanf': 'twin',
+  'doe360-bk': 'liquid',
+  'ca-601w': 'tower1',
+  'mcr-cv400-bk': 'tower0',
+  'ca-603b': 'tower2',
+};
+export function artPath(p: Product) {
+  const key =
+    specialized[p.id] || (['mic', 'audio', 'hd', 'fan', 'pad', 'mousepad'].includes(p.cat) ? p.cat : '');
+  if (key) return '/studio/' + key + '.webp';
+  if (p.cat === 'pc') return '/studio/tower0.webp';
+  if (p.cat === 'gpu' && p.brand === 'NVIDIA') return '/studio/twin.webp';
   return [
     'gpu',
     'cpu',
@@ -72,8 +87,14 @@ export function Art({ p }: { p: Product }) {
     'box',
     'cam',
     'psu',
-  ].includes(p.cat) ? (
-    <img alt="" src={'/' + p.cat + '.webp'} loading="lazy" className="art" />
+  ].includes(p.cat)
+    ? '/' + p.cat + '.webp'
+    : '';
+}
+export function Art({ p }: { p: Product }) {
+  const src = artPath(p);
+  return src ? (
+    <img alt="" src={src} decoding="async" loading="lazy" className="art" />
   ) : (
     <Icon cat={p.cat} size={72} />
   );

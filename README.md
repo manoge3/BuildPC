@@ -1,4 +1,4 @@
-# BuildPC 2.0
+# BuildPC 2.0.1
 
 [Entrega, arquitetura e validação](docs/buildpc-2.md) · [Montador](https://buildpc-liard.vercel.app/?p=montar) · [Curso](https://buildpc-liard.vercel.app/?p=guias)
 
@@ -52,7 +52,7 @@ npx playwright install --with-deps chromium firefox webkit
 npm start -- -H 127.0.0.1 -p 4100
 ```
 
-Em outro terminal, na mesma pasta, rode npm run test:security, npm run test:e2e, npm run test:watch, npm run test:alerts, npm run test:offer, npm run test:platform e npm run test:perf. A variável TEST_URL define o endereço do servidor de teste. Use somente uma instância isolada. A suíte de interface interrompe ou substitui requisições para reproduzir falhas e testar o estado local sem enviar mensagens.
+Em outro terminal, na mesma pasta, rode npm run test:security, npm run test:e2e, npm run test:watch, npm run test:alerts, npm run test:offer, npm run test:platform, npm run test:motion e npm run test:perf. A variável TEST_URL define o endereço do servidor de teste. Use somente uma instância isolada. A suíte de interface interrompe ou substitui requisições para reproduzir falhas e testar o estado local sem enviar mensagens.
 
 ## Prévia e operação
 

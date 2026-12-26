@@ -197,9 +197,26 @@ export function Viewer({
       ) : (
         <Diagram items={items} selected={selected} select={select} />
       )}
-      <div>
-        <b>{categories[selected]}</b>
-        <p>{sockets[selected]}</p>
+      <div className="partFocus" key={selected}>
+        <img
+          loading="lazy"
+          width={86}
+          height={60}
+          src={
+            '/' +
+            (selected === 'box'
+              ? 'studio/tower0'
+              : ['hd', 'fan'].includes(selected)
+                ? 'studio/' + selected
+                : selected) +
+            '.webp'
+          }
+          alt=""
+        />
+        <div>
+          <b>{categories[selected]}</b>
+          <p>{sockets[selected] || 'Conexão conforme as saídas da placa de vídeo.'}</p>
+        </div>
       </div>
       <small>
         Esquema sem escala. A estrutura representa o espaço de montagem. Confirme as medidas e conexões nos

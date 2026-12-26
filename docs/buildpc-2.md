@@ -60,3 +60,13 @@ Os tempos locais aumentaram. Recursos transferidos no teste local de aproximadam
 2. Executar o comando de conferência em [monitoramento](monitoramento.md) e só depois gravar o lote. Atualizar testes de contagem ao ampliar a base. Manter observações anteriores.
 3. Executar as suítes do README na versão de produção local. Gerar preview de buildpc, conferir arquivos, /api/feed, /produto/hv-h2002wp, /sitemap.xml e a navegação.
 4. Publicar a versão conferida. Para regressões, restaurar na Vercel o deployment anterior do BuildPC, dpl_EGSbBrdc8GZEsQKgpDxwokvma8Jm. A revisão anterior no GitHub é f28acd20e0b102619d703dbc54be7c525f86e2b9. Exportar os planos antes de voltar para uma versão que não reconheça IDs novos.
+
+## 2.0.1 · Imagens e movimento
+
+As 19 ilustrações adicionais em `public/studio` são modelos autorais de referência. Os ângulos e encaixes são esquemáticos. Na abertura, arraste para os lados ou escolha GPU, CPU e PC. Toque no desenho para alternar camadas ou abrir a lateral. Nas fichas, use o botão de ampliação e Esc para sair. O curso alterna a ilustração da peça com sua localização no gabinete. O movimento respeita a preferência do sistema por animação reduzida.
+
+Para reproduzir as imagens, crie a pasta public/studio se necessário e execute `blender --background --factory-startup -t 6 --python-exit-code 1 -P scripts/studio.py` a partir da raiz. Confira as transparências e os enquadramentos antes de substituir as versões publicadas.
+
+Repetimos os 34 testes, as sete suítes de navegador e adicionamos `npm run test:motion`. A nova suíte cobre os três motores, larguras de 320, 390, 720, 768 e 1440 pixels, alternância por toque, ampliação, fechamento por teclado e movimento reduzido. O teste de desempenho local registrou 1.389.147 bytes. A mediana de LCP foi de 116 ms em 390 × 844 e 108 ms em 1440 × 900, com CLS de 0,0179 e 0,00062. Esses números excluem a latência do acesso ao site público.
+
+Para voltar apenas à versão 2.0, restaure o deployment `dpl_BnX2HRNtFiGg88kTHMsGYgSmKthm` ou use a revisão `ece64621bc71d6942a73d5c17794edf81d51d61e`.

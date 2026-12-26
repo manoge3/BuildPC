@@ -513,3 +513,344 @@ body:has(.dock) .toast {
     bottom: calc(140px + env(safe-area-inset-bottom));
   }
 }
+/* Interactive illustrations share the same orthographic view across breakpoints. */
+.assembly {
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding-bottom: 42px;
+  min-width: 0;
+}
+.assembly .scene {
+  width: 100%;
+  display: grid;
+  place-items: center;
+  cursor: grab;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+}
+.assembly .scene:active {
+  cursor: grabbing;
+}
+.assembly .exploded,
+.cover .assembly .exploded {
+  margin: 0;
+  width: 90%;
+}
+.assembly[data-scene='CPU'] .exploded img:nth-child(1) {
+  --offset: 16%;
+  --rest: 0%;
+}
+.assembly[data-scene='CPU'] .exploded img:nth-child(2) {
+  --offset: 1%;
+  --rest: 0%;
+}
+.assembly[data-scene='CPU'] .exploded img:nth-child(3) {
+  --offset: -14%;
+  --rest: 0%;
+}
+.assembly[data-scene='PC'] .exploded img {
+  --offset: 0%;
+  --rest: 0%;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.artSwitch {
+  position: absolute;
+  left: 5%;
+  bottom: 6px;
+  width: 90%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.artSwitch [role='group'],
+.modes {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.artSwitch button,
+.modes button {
+  font-weight: 600;
+  min-height: 44px;
+  font-size: 13px;
+  color: var(--muted);
+  padding-inline: 10px;
+  position: relative;
+}
+.artSwitch .assemble {
+  inset: auto;
+  font-weight: 500;
+  padding: 0;
+}
+.artSwitch [role='group'] button,
+.modes button {
+  min-width: 44px;
+}
+.artSwitch button[aria-pressed='true'],
+.modes button[aria-pressed='true'],
+.artSwitch button:hover,
+.modes button:hover {
+  color: var(--mint);
+}
+.artSwitch button[aria-pressed]:after,
+.modes button:after {
+  position: absolute;
+  content: '';
+  bottom: 5px;
+  left: 8px;
+  right: 8px;
+  height: 2px;
+  background: currentColor;
+  transform: scaleX(0);
+  transition: transform 0.27s var(--ease);
+}
+.artSwitch button[aria-pressed='true']:after,
+.modes button[aria-pressed='true']:after {
+  transform: scaleX(1);
+}
+.assembly .scene img {
+  -webkit-user-drag: none;
+  pointer-events: none;
+}
+.gallery {
+  container-type: inline-size;
+  min-width: 0;
+  gap: 6px;
+  padding: 24px 14px;
+  align-self: start;
+}
+.gallery small {
+  position: static;
+  text-align: center;
+  font-size: 12px;
+}
+.gallery .assembly {
+  min-height: 0;
+  width: 100%;
+  padding: 13px 0 55px;
+}
+.gallery .zoomArt {
+  width: 100%;
+  cursor: zoom-in;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.gallery .zoomArt img {
+  max-height: 350px;
+  height: 75cqw;
+}
+.gallery .magnify {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  position: absolute;
+  right: 0;
+  top: 0;
+  z-index: 1;
+  color: var(--mint);
+}
+.gallery .zoomArt:hover .art {
+  transform: scale(1.06);
+}
+.gallery dialog {
+  border: 1px solid var(--line);
+  margin: auto;
+  width: min(900px, 95vw);
+  max-height: 92svh;
+  padding: 15px 18px 25px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+  border-radius: 8px;
+}
+.gallery dialog .square {
+  margin-left: auto;
+  display: flex;
+}
+.gallery dialog img {
+  width: 100%;
+  height: min(68svh, 600px);
+  object-fit: contain;
+}
+.gallery dialog::backdrop {
+  background: #08192db8;
+}
+.gallery dialog:not([open]) img {
+  display: none;
+}
+.gallery .modes {
+  justify-content: center;
+}
+.toolArt,
+.partFocus img,
+.pcThumb {
+  object-fit: contain;
+  flex: none;
+}
+.toolArt {
+  width: clamp(54px, 6vw, 92px);
+  height: 68px;
+  transition: transform 0.4s var(--ease);
+}
+.paths button:hover .toolArt {
+  transform: translateY(-3px) rotate(-5deg);
+}
+.paths button {
+  padding-left: 12px;
+}
+.pcThumb {
+  float: right;
+  margin: 0 -12px 0 8px;
+}
+.computer .tileLink dl {
+  clear: both;
+}
+.computer h3 {
+  margin-top: 20px;
+}
+.partFocus {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  min-height: 67px;
+}
+.partFocus img {
+  height: 60px;
+}
+.drawing .modes {
+  justify-content: center;
+}
+.lessonArt {
+  display: grid;
+  place-items: center;
+  height: clamp(250px, 29vw, 420px);
+}
+.lessonArt img {
+  object-fit: contain;
+  height: 100%;
+  width: 100%;
+  min-height: 0;
+}
+@keyframes angleIn {
+  from {
+    transform: perspective(1050px) translate3d(22px, 7px, 0) rotateY(15deg) rotateZ(-4deg) scale(0.91);
+    opacity: 0.25;
+  }
+}
+@keyframes focusIn {
+  from {
+    opacity: 0.2;
+    transform: translateY(8px) scale(0.93);
+  }
+}
+@keyframes unfold {
+  from {
+    transform: scaleX(0.1);
+  }
+}
+@keyframes dockIn {
+  from {
+    transform: translateY(18px);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .scene,
+  .gallery .zoomArt img,
+  .lessonArt img,
+  .assembly[data-scene='PC'] .exploded img {
+    animation: angleIn 0.65s var(--ease);
+  }
+  .gallery dialog[open],
+  .partFocus img,
+  .pcThumb,
+  .dock,
+  .step.active {
+    animation: focusIn 0.35s var(--ease);
+  }
+  .slot.chosen > button span,
+  .tile .square[aria-pressed='true'] svg {
+    animation: focusIn 0.28s var(--ease);
+  }
+  .offer progress {
+    transform-origin: left;
+    animation: unfold 0.65s var(--ease);
+  }
+  .shelf button {
+    animation: dockIn 0.48s var(--ease) backwards;
+  }
+  .shelf button:nth-child(2n) {
+    animation-delay: 0.04s;
+  }
+  .shelf button:nth-child(3n) {
+    animation-delay: 0.09s;
+  }
+  .price-row:hover .art {
+    transform: translateY(-2px) rotate(-4deg);
+  }
+}
+@media (max-width: 720px) {
+  .cover .assembly {
+    height: clamp(227px, 72vw, 362px);
+    margin: 0 0 5px;
+  }
+  .cover .assembly .exploded {
+    width: min(97%, 465px);
+  }
+  .artSwitch {
+    width: 100%;
+    left: 0;
+    bottom: 0;
+  }
+  .gallery .zoomArt img {
+    height: min(60cqw, 280px);
+  }
+  .toolArt {
+    width: 70px;
+  }
+}
+@media (max-width: 410px) {
+  .artSwitch [role='group'],
+  .modes {
+    gap: 0;
+  }
+  .artSwitch button,
+  .modes button,
+  .artSwitch .assemble {
+    font-size: 12px;
+    padding-inline: 6px;
+  }
+  .artSwitch .assemble {
+    gap: 3px;
+  }
+  .partFocus {
+    gap: 8px;
+  }
+  .partFocus img {
+    width: 57px;
+  }
+  .gallery .assembly {
+    padding-bottom: 65px;
+  }
+}
+@container (max-width:310px) {
+  .gallery .artSwitch {
+    left: 0;
+    width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .gallery .assembly {
+    padding-bottom: 90px;
+  }
+  .gallery .artSwitch button {
+    padding-inline: 4px;
+    font-size: 12px;
+  }
+}
