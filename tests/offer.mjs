@@ -22,7 +22,7 @@ try {
   const button = p.locator('.offer').first().getByRole('button');
   assert.match(await button.innerText(), /-R\$\s?70,00/);
   await button.click();
-  await p.getByRole('button', { name: /Minha Lista/ }).click();
+  await p.getByRole('button', { name: /Meus PCs/ }).click();
   await p.locator('.entry').waitFor();
   assert.match(await p.locator('.stats').innerText(), /499,99/);
   console.log('PASS - duas lojas, escolha recuperada, diferença de 70 reais e troca confirmada');

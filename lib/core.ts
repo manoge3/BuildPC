@@ -1,6 +1,6 @@
 import catalog from './catalog.json';
 export const categories: Record<string, string> = {
-  gpu: 'Placas de vídeo',
+  pc:'PCs prontos',fan:'Ventoinhas',mousepad:'Mousepads',gpu: 'Placas de vídeo',
   cpu: 'Processadores',
   ram: 'Memória RAM',
   ssd: 'SSDs',
@@ -22,6 +22,7 @@ export const categories: Record<string, string> = {
 };
 export type Pay = 'pix' | 'card';
 export type Point = {
+  archive?:boolean;
   at: string;
   pix?: number;
   card?: number;
@@ -59,6 +60,7 @@ export type Product = {
   model: string;
   variant: string;
   sku: string;
+  source?:string;
   condition: string;
   warranty?: number;
   spec: Record<string, string | number>;
@@ -84,12 +86,36 @@ export const norm = (s: string) =>
     .replace(/[\u0300-\u036f]/g, '')
     .toLowerCase()
     .replace(/[^a-z0-9]/g, '');
-export function search(p: Product, q: string) {
-  const v = norm([title(p), categories[p.cat], p.cat, p.sku, ...Object.values(p.spec)].join(' '));
-  return q
-    .trim()
-    .split(/\s+/)
-    .every((w) => v.includes(norm(w)));
+const words=new WeakMap<Product,{line:string,parts:string[]}>()
+function indexed(p:Product){
+ const cached=words.get(p)
+ if(cached)return cached
+ const raw=[title(p),categories[p.cat],p.sku,p.cat,p.condition,...Object.entries(p.spec).flat(), ...p.offers.map(o=>o.store),p.cat==='pc'?'computador desktop pc gamer':'',p.cat==='board'?'placa mae mobo':'',p.cat==='gpu'?'placa de video vga':'',p.cat==='monitor'?p.spec.Hz+'hz '+(p.spec.Resolução==='Full HD'?'1080p':p.spec.Resolução==='QHD'?'1440p':''):'',p.cat==='ram'?p.spec.GB+'gb':'',p.cat==='headset'?'fone headset':''].join(' ')
+ const x={line:norm(raw),parts:raw.split(/\s+/).map(norm)}
+ words.set(p,x);return x
+}
+function near(a:string,b:string){
+ if(a.length<4||/\d/.test(a+b)||Math.abs(a.length-b.length)>1)return false
+ if(b.length>a.length)return near(b,a)
+ let i=0;while(i<a.length&&a[i]===b[i])i++
+ return a.slice(i+1)===b.slice(i+(a.length===b.length?1:0))||
+ (a[i]===b[i+1]&&a[i+1]===b[i]&&a.slice(i+2)===b.slice(i+2))
+}
+export function search(p: Product,q:string){
+ let s=q.slice(0,180).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+ const budget=s.match(/(?:ate|maximo|menos de)\s*(?:r\$\s*)?(\d[\d.]*(?:,\d{1,2})?)/)
+ if(budget){
+  if((quote(p)??Infinity)>Math.round(+budget[1].replace(/\./g,'').replace(',','.')*100))return false
+  s=s.replace(budget[0],'')
+ }
+ const slots=s.match(/\b(dois|duas|\d+)\s*(?:slots?\s*(?:de\s*)?)?(nvme|m\.2|ram)\b/)
+ if(slots){
+  if(Number(p.spec[slots[2]==='ram'?'Slots':'NVMe']||0)<(Number(slots[1])||2))return false
+  s=s.replace(slots[0],'')
+ }
+ const x=indexed(p)
+ if(/\brtx\s*20[678]0\b/.test(s)&&!/\b(super|ti)\b/.test(s)&&/\b(super|ti)\b/i.test(p.model))return false
+ return s.replace(/\b(para|com|em|de|e|da|do)\b/g,' ').replace(/\bhevit\b/g,'havit').replace(/\bplaca[\s-]+mae\b/g,'mobo').replace(/(\d+)\s+hz/g,'$1hz').split(/\s+/).map(norm).every(t=>!t||x.line.includes(t)||x.parts.some(w=>near(t,w)))
 }
 export function latest(o: Offer) {
   return o.points.at(-1)!;

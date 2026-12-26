@@ -43,7 +43,7 @@ test('Catálogo local é de leitura e preserva as ofertas', async () => {
   const result = GET(new Request('http://localhost/api/feed'));
   const products = await result.json();
   assert.deepEqual(products, publicFeed.parse(base));
-  assert.equal(products.flatMap((p: (typeof base)[number]) => p.offers).length, 34);
+  assert.equal(products.flatMap((p: (typeof base)[number]) => p.offers).length, 61);
   assert.equal(
     GET(
       new Request('http://localhost/api/feed', { headers: { 'If-None-Match': result.headers.get('etag')! } }),

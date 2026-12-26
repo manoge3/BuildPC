@@ -66,14 +66,13 @@ export function check(list: List, ps: Product[], bios?: number) {
 }
 export const labSource =
   'https://www.computerbase.de/artikel/grafikkarten/rtx-5060-rtx-4060-rtx-3060-rx-7600-b580-rx-9060-xt-test.97078/seite-5';
-export const tests = [
-  { gpu: 'GeForce RTX 5060', avg: 108.3, low: 91, scale: 'DLSS Quality' },
-  { gpu: 'Radeon RX 7600', avg: 82, low: 69.2, scale: 'FSR 3.1 Quality' },
-];
-export function lookup(model: string, game: string, res: string, rt: string, scale: string, fg: string) {
-  return game === 'Cyberpunk 2077' && res === '1080p' && rt === 'Desligado' && fg === 'Desligada'
-    ? tests.find((t) => t.gpu === model && t.scale === scale)
-    : undefined;
+import scenarios from './benchmarks.json'
+export const tests=scenarios.flatMap(group=>group.values.map(([model,mode,avg,low])=>({
+ gpu:String(model),game:group.game,rt:group.rt,scale:mode+' Quality',avg:Number(avg),low:Number(low),source:labSource.replace('seite-5','seite-'+group.page)
+})))
+export function lookup(model: string,game:string,res:string,rt:string,scale:string,fg:string){
+ if(res!=='1080p'||fg!=='Desligada')return
+ return tests.find(t=>t.game===game&&t.gpu===model&&t.rt===rt&&t.scale===scale)
 }
 export function perFrame(cost: number, gain?: number) {
   return gain && gain > 0 && cost > 0 ? Math.round(cost / gain) : undefined;

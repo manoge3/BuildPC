@@ -443,12 +443,12 @@ export function Plans({ builder }: { builder: boolean }) {
   );
 }
 export function Lab() {
-  const { list, ps, demo } = usePC();
+  const { list, ps, demo,r:route } = usePC();
   const current = (cat: string) => ps.find((p) => p.cat === cat && list.items.some((i) => i.id === p.id));
   const [cpu, c] = useState(current('cpu')?.id ?? ''),
     [gpu, g] = useState(current('gpu')?.id ?? ps.find((p) => p.cat === 'gpu')?.id ?? ''),
     [ram, m] = useState(current('ram')?.id ?? '');
-  const [game, j] = useState('Cyberpunk 2077'),
+  const [game, j] = useState(tests.find(t=>t.game===route.game)?.game??'Cyberpunk 2077'),
     [res, r] = useState('1080p'),
     [quality, q] = useState('Preset da fonte'),
     [rt, t] = useState('Desligado'),
@@ -458,6 +458,7 @@ export function Lab() {
     [goal, set] = useState(75);
   const model = ps.find((p) => p.id === gpu)?.model ?? '',
     ref = quality === 'Preset da fonte' ? lookup(model, game, res, rt, scale, fg) : undefined;
+  const series=tests.filter(t=>t.game===game&&t.rt===rt&&t.scale===scale)
   const hz = Number(current('monitor')?.spec.Hz);
   return (
     <>
@@ -475,7 +476,7 @@ export function Lab() {
           v={game}
           set={j}
           values={[
-            'Cyberpunk 2077',
+            ...new Set(tests.map(t=>t.game)),
             'CS2',
             'Valorant',
             'Fortnite',
@@ -492,7 +493,7 @@ export function Lab() {
           values={['Preset da fonte', 'Baixa', 'Média', 'Alta', 'Ultra']}
         />
         <Pick label="Ray tracing" v={rt} set={t} values={['Desligado', 'Ligado']} />
-        <Pick label="Upscaling" v={scale} set={u} values={['DLSS Quality', 'FSR 3.1 Quality', 'Nativo']} />
+        <Pick label="Upscaling" v={scale} set={u} values={[...new Set(tests.map(t=>t.scale)),'Nativo']} />
         <Pick label="Geração de quadros" v={fg} set={f} values={['Desligada', 'Ligada']} />
         <label>
           Meta de FPS
@@ -514,15 +515,13 @@ export function Lab() {
         </p>
         {!demo && (
           <div className="panel stack">
-            <h3>{ref ? 'Referência da GPU' : 'Outros cenários medidos'} · Cyberpunk 2077</h3>
-            <p>
-              Teste de bancada em Full HD, rasterização, sem ray tracing, com upscaling em Qualidade. Não
-              extrapolamos para a sua montagem, outra resolução ou quadros gerados.
-            </p>
-            {(ref ? [ref] : tests).map((test) => (
+<h3>{ref?'Referência da GPU':'Bancada de referência'} · {game}</h3>
+ {series.length?<p>Full HD · {scale} · {rt==='Ligado'?'ray tracing':'rasterização'} · sem geração de quadros. Selecione o preset da fonte e a mesma técnica para localizar sua GPU. O processador e a memória do seu PC podem alterar o resultado.</p>:<p>Sem dados para esta técnica. Consulte outro jogo ou altere o ray tracing e o upscaling.</p>}
+ {series.length>0&&<a className="link" href={series[0].source} target="_blank" rel="noreferrer">ComputerBase · gráficos e metodologia <ArrowUpRight size={16}/></a>}
+ {series.map(test=>(
               <div key={test.gpu} className="offer stack">
                 <b>
-                  {test.gpu} · 8 GB · {test.scale}
+                  {test.gpu} · {test.gpu.endsWith('3060')?'12':'8'} GB · {test.scale}{ref===test?' · GPU selecionada':''}
                 </b>
                 <div className="stats">
                   <Stat label="FPS médio" n={test.avg.toLocaleString('pt-BR')} />
@@ -540,9 +539,6 @@ export function Lab() {
                 </p>
               </div>
             ))}
-            <a className="link" href={labSource} target="_blank" rel="noreferrer">
-              ComputerBase · 18/05/2026 · condições do teste <ArrowUpRight size={17} />
-            </a>
           </div>
         )}
       </section>

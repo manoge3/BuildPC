@@ -80,7 +80,7 @@ test('SKU separa família, Super e kit. Repetição vai para revisão', () => {
   assert.equal(batch(ps).payload.length, 3);
   assert.throws(() => batch([...ps, ps[0]]));
   assert.throws(() => batch([{ ...ps[0], offers: [{ ...offer(250), url: 'javascript:alert(1)' }] }]));
-  assert.equal(batch(base).payload.length, 31);
+  assert.equal(batch(base).payload.length, 68);
 });
 test('Normalização tolera acentos e separadores', () => {
   assert(search(stub('rtx-2060-super'), 'rtx2060 súper'));

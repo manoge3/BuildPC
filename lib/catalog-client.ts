@@ -12,7 +12,7 @@ export async function readCatalog(previous?: Revision): Promise<Revision> {
   });
   if (res.status === 304 && previous) return previous;
   if (!res.ok) throw Error('Falha ao atualizar a base');
-  const items: Product[] = await res.json();
+  const {publicFeed}=await import('./validation'); const items: Product[] = publicFeed.parse(await res.json());
   if (!Array.isArray(items) || !items.length) throw Error('Lote vazio');
   items.sort((a, b) => (order.get(a.id) ?? Infinity) - (order.get(b.id) ?? Infinity));
   if (previous) {

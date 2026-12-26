@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import {
   ArrowRight,
   ArrowUpRight,
-  Search,
+  Search, Heart,
   Bookmark,
   GitCompareArrows,
   Clock3,
@@ -32,6 +32,7 @@ import {
   type Product,
   type Pay,
 } from '../lib/core';
+import { tests } from '../lib/compat'
 import { Assembly } from './assembly';
 import { PriceIndex } from './price-index';
 import { Market, Coverage, crossShop } from './market';
@@ -49,11 +50,13 @@ function SearchBar({ inline = false }: { inline?: boolean }) {
       show(document.activeElement === input.current);
     }
   }, []);
-  const items = q ? ps.filter((p) => search(p, q)).slice(0, 5) : [];
+  const items = q ? ps.filter((p) => (r.p!=="pcs"||p.cat==="pc")&&search(p, q)).slice(0, 5) : [];
   function submit() {
     show(false);
     if (active >= 0 && items[active]) go('produto', { id: items[active].id });
-    else go(inline ? r.p : 'explorar', { ...(inline ? r : {}), q: input.current?.value ?? q });
+    else {const game=tests.find(t=>q.trim().length>2&&t.game.toLowerCase().includes(q.trim().toLowerCase()))?.game
+ if(game&&!items.length)go('fps',{game})
+ else go(inline?r.p:'explorar',{...(inline?r:{}),pag:'1',q:input.current?.value??q})}
   }
   return (
     <form
@@ -70,7 +73,7 @@ function SearchBar({ inline = false }: { inline?: boolean }) {
       <input type="hidden" name="p" value="explorar" />
       <Search size={22} />
       <input
-        id="query"
+        id="query" maxLength={140}
         ref={input}
         name="q"
         aria-label="Buscar hardware"
@@ -130,14 +133,14 @@ function SearchBar({ inline = false }: { inline?: boolean }) {
   );
 }
 function Card({ p, period = 30 }: { p: Product; period?: number }) {
-  const { go, save, list, toggle, compare } = usePC(),
+  const { go, save, list, toggle, compare,favorites,star,demo } = usePC(),
     saved = list.items.some((x) => x.id === p.id),
     selected = compare.some((x) => x.id === p.id);
   const v = history(p, period).variation;
   return (
     <article className="tile">
       <div className="flex items-center justify-between">
-        <small>{categories[p.cat]}</small>
+        <small>{categories[p.cat]}</small><button className="square ml-auto" aria-label={'Favoritar '+title(p)} aria-pressed={favorites.includes(p.id)} onClick={()=>star(p.id)}><Heart size={18} fill={favorites.includes(p.id)?'currentColor':'none'}/></button>
         <button
           onClick={() => save(p)}
           className={'square ' + (saved ? 'mint' : '')}
@@ -146,7 +149,7 @@ function Card({ p, period = 30 }: { p: Product; period?: number }) {
           <Bookmark fill={saved ? 'currentColor' : 'none'} size={19} />
         </button>
       </div>
-      <button className="tileLink" onClick={() => go('produto', { id: p.id })}>
+      <a className="tileLink" href={demo?'/?demo=1&p=produto&id='+p.id:'/produto/'+p.id} onClick={e=>{if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();go('produto',{id:p.id})}}>
         <div className="artBox">
           <Art p={p} />
         </div>
@@ -158,10 +161,10 @@ function Card({ p, period = 30 }: { p: Product; period?: number }) {
           {p.offers.length > 1 ? ' · ' + new Set(p.offers.map((o) => o.store)).size + ' lojas' : ''}{' '}
           {p.spec.Memória ? '· ' + p.spec.Memória : ''} {p.condition !== 'Novo' ? p.condition : ''}
         </p>
-      </button>
+      </a>
       <div className="flex justify-between items-end gap-2">
         <div>
-          <small>À vista · Pix</small>
+          <small>{p.offers.length?(p.offers.some(o=>latest(o).archive)?'Arquivo':'Pix')+' · '+local(day(updated([p]))):'Ficha técnica'}</small>
           <strong>{brl(quote(p))}</strong>
         </div>
         {v != null && <small className={v < 0 ? 'mint' : 'warn'}>{v.toFixed(1).replace('.', ',')}%</small>}
@@ -188,13 +191,13 @@ function Grid({ rows, period }: { rows: Product[]; period?: number }) {
     <div className="panel">Nenhum produto com esses filtros. Tente outro modelo ou categoria.</div>
   );
 }
-function drops(ps: Product[], n: number) {
+function drops(ps: Product[], n: number,sign=1) {
   return ps
     .map((p) => ({ p, h: history(p, n) }))
     .filter(
       (x) =>
         x.h.k >= 7 &&
-        x.h.variation! < 0 &&
+        x.h.variation!*sign < 0 &&
         x.h.valid.at(-1)?.date === day(new Date().toISOString()) &&
         x.p.offers.some(
           (o) =>
@@ -204,7 +207,7 @@ function drops(ps: Product[], n: number) {
             quote(x.p) === latest(o).pix,
         ),
     )
-    .sort((a, b) => a.h.variation! - b.h.variation!);
+    .sort((a, b) => sign*(a.h.variation! - b.h.variation!));
 }
 export function Home({ previous, offline }: { previous: State; offline: boolean }) {
   const { go, ps, demo, list, s } = usePC(),
@@ -255,20 +258,24 @@ export function Home({ previous, offline }: { previous: State; offline: boolean 
       ) : (
         <div className="cover">
           <h1>
-            Quanto custa
+            Monte seu PC.
             <br />
-            <span>seu próximo PC?</span>
+            <span>Compare preços.</span>
           </h1>
-          <p>Compare peças e calcule o custo da montagem.</p>
+          <p>Pesquise peças, confira encaixes e planeje cada compra.</p>
           <Assembly />
           <div key="search" className="finder">
             <SearchBar key="main" />
             <button className="start" onClick={() => go('montar')}>
-              Começar uma montagem <ArrowUpRight size={17} />
+              Montar meu PC <ArrowUpRight size={17} />
             </button>
+            <button className="start secondaryAction" onClick={()=>go('pcs')}>Ver PCs prontos <ArrowRight size={17}/></button>
           </div>
         </div>
       )}
+      <div className="shelf" aria-label="Categorias de peças">
+       {['gpu','cpu','board','ram','ssd','box','monitor','headset'].map(cat=><button key={cat} onClick={()=>go('explorar',{cat})}><img src={'/'+cat+'-mini.webp'} width={72} height={60} alt=""/><span>{categories[cat]}</span></button>)}
+      </div>
       <section className="price-index">
         <div className="split sectionTitle">
           <div>
@@ -301,7 +308,7 @@ export function Home({ previous, offline }: { previous: State; offline: boolean 
       <Market compact />
       <div className="paths">
         {[
-          ['montar', 'Montar PC', 'Veja quais peças encaixam e o que falta conferir.'],
+          ['ranking', 'Rankings', 'Consulte os critérios por categoria.'],
           ['fps', 'FPS Lab', 'Consulte testes para sua resolução.'],
           ['guias', 'Guias de montagem', 'Confira os encaixes antes de comprar.'],
         ].map(([p, t, desc]) => (
@@ -318,27 +325,20 @@ export function Home({ previous, offline }: { previous: State; offline: boolean 
   );
 }
 export function Explore() {
-  const { ps, r, go, demo } = usePC(),
-    foreign = r.p === 'importados';
-  const rows = ps.filter(
-    (p) =>
-      (!foreign || p.offers.some((o) => o.foreign)) &&
-      (!r.multi || crossShop(p, 'pix').byStore.size > 1) &&
-      (!r.cat || p.cat === r.cat) &&
-      (!r.q || search(p, r.q)) &&
-      (!r.max || (quote(p) ?? Infinity) <= Number(r.max) * 100) &&
-      (!r.brand || p.brand === r.brand) &&
-      (!r.condition || p.condition === r.condition),
-  );
-  if (r.sort) rows.sort((a, b) => (quote(a) ?? Infinity) - (quote(b) ?? Infinity));
-  if (r.sort === 'desc') rows.reverse();
-  function filter(k: string, v: string) {
-    go(r.p, { ...r, [k]: v }, true);
-  }
+  const { ps, r, go, demo,favorites } = usePC(),foreign=r.p==='importados', ready=r.p==='pcs',
+ cat=ready?'pc':r.cat||'', candidates=ps.filter(p=>(!foreign||p.offers.some(o=>o.foreign))&&(!cat||p.cat===cat)&&(!r.fav||favorites.includes(p.id))),
+ keys=[...new Set(candidates.flatMap(p=>Object.keys(p.spec)))].filter(k=>k!=='Revisão'&&cat)
+ const facets=new URLSearchParams(r.filtros||'')
+ const sorted=candidates.filter(p=>(!r.multi||crossShop(p,'pix').byStore.size>1)&&(!r.max||(quote(p)??Infinity)<=Math.round(Number(r.max)*100))&&(!r.min||(quote(p)??-1)>=Math.round(Number(r.min)*100))&&(!r.brand||p.brand===r.brand)&&(!r.condition||p.condition===r.condition)&&(!r.loja||p.offers.some(o=>o.store===r.loja))&&keys.every(k=>!facets.get(k)||String(p.spec[k])===facets.get(k)))
+ const rows=sorted.filter(p=>!r.q||search(p,r.q))
+ if(r.sort)rows.sort((a,b)=>{const x=quote(a),y=quote(b);return x==null?Number(y!=null):y==null?-1:r.sort==='desc'?y-x:x-y})
+ const page=Math.max(1,Math.min(Math.ceil(rows.length/16),parseInt(r.pag)||1))
+ const suggested=/gabinete/i.test(r.q)?'box':/pc\b|computador|jogar/i.test(r.q)?'pc':/rtx|radeon/i.test(r.q)?'gpu':/havit|headset/i.test(r.q)?'headset':cat
+ function filter(k:string,v:string){go(r.p,{...r,pag:'1',...(k==='cat'?{filtros:'',brand:''}:{}),[k]:v},true)}
   return (
     <>
       <Head
-        title={foreign ? 'Importados' : 'Explorar hardware'}
+        title={r.fav?'Favoritos':ready?'PCs prontos':foreign ? 'Importados' : 'Peças e periféricos'}
         sub={
           foreign
             ? 'Envio internacional identificado pela fonte. Confira origem, impostos e taxa de conversão na oferta.'
@@ -346,10 +346,11 @@ export function Explore() {
         }
       />
       <SearchBar key={r.q} inline />
+ {ready&&<p className="insight">Configurações de loja. Verifique se a montagem está incluída e quais modelos de fonte, placa-mãe e cooler serão enviados. Abra uma ficha para comparar com seu PC.</p>}
       <div className="fields filters">
         <label>
           Categoria
-          <select value={r.cat ?? ''} onChange={(e) => filter('cat', e.target.value)}>
+          <select disabled={ready} value={cat} onChange={(e) => filter('cat', e.target.value)}>
             <option value="">Todas</option>
             {Object.entries(categories).map(([k, n]) => (
               <option key={k} value={k}>
@@ -362,7 +363,7 @@ export function Explore() {
           Marca
           <select value={r.brand ?? ''} onChange={(e) => filter('brand', e.target.value)}>
             <option value="">Todas</option>
-            {[...new Set(ps.map((p) => p.brand))].map((b) => (
+            {[...new Set(candidates.map((p) => p.brand))].map((b) => (
               <option key={b}>{b}</option>
             ))}
           </select>
@@ -371,7 +372,7 @@ export function Explore() {
           Condição
           <select value={r.condition ?? ''} onChange={(e) => filter('condition', e.target.value)}>
             <option value="">Todas</option>
-            {['Novo', 'Usado', 'Recondicionado'].map((c) => (
+            {['Novo', 'Usado', 'Recondicionado','Referência'].map((c) => (
               <option key={c}>{c}</option>
             ))}
           </select>
@@ -396,7 +397,13 @@ export function Explore() {
           </select>
         </label>
       </div>
-      <div className="split mb-4">
+<details className="smart"><summary>Mais filtros {cat?'· '+(categories[cat]||''):'· selecione uma categoria para filtrar especificações'} {facets.size?'('+facets.size+')':''}</summary>
+ <div className="fields">
+ <label>A partir de (R$)<input value={r.min??''} type="number" min="0" onChange={e=>filter('min',e.target.value)}/></label>
+ <label>Loja<select value={r.loja||''} onChange={e=>filter('loja',e.target.value)}><option value="">Todas</option>{[...new Set(candidates.flatMap(p=>p.offers.map(o=>o.store)))].map(x=><option key={x}>{x}</option>)}</select></label>
+ {keys.map(k=><label key={k}>{k}<select value={facets.get(k)||''} onChange={e=>{if(e.target.value)facets.set(k,e.target.value);else facets.delete(k);filter('filtros',facets.toString())}}><option value="">Todos</option>{[...new Set(candidates.flatMap(p=>p.spec[k]==null?[]:[String(p.spec[k])]))].sort((a,b)=>a.localeCompare(b,'pt-BR',{numeric:true})).map(v=><option key={v}>{v}</option>)}</select></label>)}
+ </div></details>
+ <div className="split mb-4">
         <p>
           {rows.length} resultados · {foreign ? 'Consulte o total entregue na oferta' : 'Pix sem frete'}
         </p>
@@ -420,7 +427,11 @@ export function Explore() {
           </a>
         </div>
       ) : (
-        <Grid rows={rows} />
+<>
+ <Grid rows={rows.slice(16*(page-1),16*page)}/>
+ {rows.length>16&&<div className="actions mt-6">{Array.from({length:Math.ceil(rows.length/16)},(_,j)=><button className={'btn '+(page===j+1?'primary':'')} aria-label={'Página '+(j+1)} key={j} onClick={()=>go(r.p,{...r,pag:String(j+1)})}>{j+1}</button>)}</div>}
+ {!rows.length&&suggested&&sorted.some(p=>p.cat===suggested)&&<section><h2>Alternativas na categoria</h2><p className="note mb-4">Essas fichas atendem aos filtros selecionados, mas não confirmam todos os termos da busca. Confira as especificações e o preço.</p><Grid rows={sorted.filter(p=>p.cat===suggested).slice(0,4)}/></section>}
+ </>
       )}
     </>
   );
@@ -450,7 +461,7 @@ export function Chart({ p, pay, setPay }: { p: Product; pay: Pay; setPay: (s: Pa
       <div className="split">
         <h2>Histórico de preço</h2>
         <div className="seg">
-          {[30, 90, 180, 365].map((n) => (
+          {[7,30, 90, 180, 365].map((n) => (
             <button
               key={n}
               aria-pressed={days === n}
@@ -586,7 +597,7 @@ export function Chart({ p, pay, setPay }: { p: Product; pay: Pay; setPay: (s: Pa
   );
 }
 export function Detail({ p }: { p: Product }) {
-  const { ps, list, save, toggle, compare, demo, go } = usePC(),
+  const { ps, list, save, toggle, compare, demo, go, favorites,star } = usePC(),
     [pay, setPay] = useState<Pay>(list.items.find((i) => i.id === p.id)?.pay ?? 'pix'),
     [cep, setCep] = useState(''),
     [coupon, code] = useState('');
@@ -613,6 +624,9 @@ export function Detail({ p }: { p: Product }) {
             {categories[p.cat]} · {p.condition} · {p.sku}
           </small>
           <h1>{title(p)}</h1>
+ {p.source&&<a className="link" href={p.source} target="_blank" rel="noreferrer">Fonte técnica <ArrowUpRight size={15}/></a>}
+ {p.cat==='pc'&&<PcCheck pc={p}/>}
+ {p.offers.some(o=>latest(o).archive)&&<p className="insight">Preço de referência de uma página indexada. A consulta pode refletir uma oferta antiga. Confira a loja antes de comprar.</p>}
           <div className="spec">
             {Object.entries(p.spec).map(([k, v]) => (
               <span key={k}>
@@ -641,9 +655,9 @@ export function Detail({ p }: { p: Product }) {
             <button className="btn" aria-pressed={active} onClick={() => toggle(p)}>
               <GitCompareArrows size={18} />
               {active ? 'Selecionado' : 'Comparar'}
-            </button>
+            </button><button className="btn" aria-pressed={favorites.includes(p.id)} onClick={()=>star(p.id)}><Heart size={16}/>{favorites.includes(p.id)?'Remover favorito':'Favoritar'}</button>
           </div>
-          <form
+          {!!offers.length&&<><form
             className="actions targetform"
             onSubmit={(e) => {
               e.preventDefault();
@@ -707,10 +721,10 @@ export function Detail({ p }: { p: Product }) {
             <button className="link" onClick={() => go('alertas')}>
               Ver meus alertas <ArrowRight size={16} />
             </button>
-          )}
+          )}</>}
         </div>
       </div>
-      <Chart p={p} pay={pay} setPay={setPay} />
+      {!!offers.length&&<><Chart p={p} pay={pay} setPay={setPay} />
       <section className="panel stack">
         <div className="split">
           <h2>Ofertas e condições</h2>
@@ -749,7 +763,7 @@ export function Detail({ p }: { p: Product }) {
               <div className="split">
                 <h3>{o.store}</h3>
                 <small>
-                  {stamp(a.at)} ·{' '}
+                  {a.archive?'Consulta ao arquivo · ':''}{stamp(a.at)} ·{' '}
                   {a.stock === 'in'
                     ? 'Disponível na coleta'
                     : a.stock === 'out'
@@ -822,7 +836,7 @@ export function Detail({ p }: { p: Product }) {
             </div>
           );
         })}
-      </section>
+      </section></>}
       {!!alt.length && (
         <section>
           <h2 className="mb-5">Alternativas da categoria</h2>
@@ -869,7 +883,7 @@ export function Compare() {
         title="Comparar peças"
         sub="Confira a revisão e a garantia de cada modelo. Traço indica informação ausente."
       />
-      <label className="check">
+      <Advice rows={compare}/><label className="check">
         <input type="checkbox" checked={diff} onChange={(e) => only(e.target.checked)} />
         Mostrar apenas diferenças
       </label>
@@ -932,7 +946,7 @@ export function Radar() {
       <>
         <Head
           title="BuildPC Score"
-          sub="Versão 1 · Índice ponderado de 0 a 100. Publicamos a nota apenas quando todos os critérios têm evidência."
+          sub="Índice ponderado de 0 a 10. Publicamos a nota apenas quando todos os critérios têm evidência."
         />
         <select aria-label="Categoria" value={cat} onChange={(e) => choose(e.target.value)}>
           {[...new Set(ps.map((p) => p.cat))].map((k) => (
@@ -951,7 +965,7 @@ export function Radar() {
             <div key={p.id} className="line">
               <button onClick={() => go('produto', { id: p.id })}>{title(p)}</button>
               <span>
-                {score(p).n ?? 'Evidência insuficiente'} · cobertura {score(p).coverage}%
+                {score(p).n==null?'Evidência insuficiente':(score(p).n!/10).toLocaleString('pt-BR')+'/10'} · cobertura {score(p).coverage}%
               </span>
               {demo && (
                 <small>
@@ -975,7 +989,7 @@ export function Radar() {
         sub="Veja a diferença entre lojas, a cobertura das consultas e as mudanças de preço."
       />
       <Refresh />
-      <Market />
+      <Market /><Signals days={days}/>
       <section>
         <h2>Quedas de preço</h2>
         <p className="note mb-4">
@@ -984,7 +998,7 @@ export function Radar() {
         </p>
       </section>
       <div className="seg">
-        {[30, 90, 180, 365].map((n) => (
+        {[7,30, 90, 180, 365].map((n) => (
           <button key={n} onClick={() => set(n)} aria-pressed={days === n}>
             {n} dias
           </button>
@@ -1035,10 +1049,46 @@ export function Radar() {
         })}
       </section>
       <Coverage />
-      <section>
-        <h2>Eventos e lançamentos</h2>
-        <p className="note">Nenhuma data confirmada no catálogo. Não há comparação pré-evento disponível.</p>
-      </section>
+
     </>
   );
+}
+
+function PcCheck({pc}:{pc:Product}){
+ const {ps,list,go}=usePC()
+ const picks=list.items.flatMap(i=>{const p=ps.find(p=>p.id===i.id);return p&&['board','cpu','gpu','ssd','hd','ram','box','psu','cooler','fan'].includes(p.cat)?[{p,i}]:[]})
+ const total=picks.reduce((s,{p,i})=>s+(quote(p,i.offer,i.pay)??0)*i.qty,0)
+ const missing=['board','cpu','ram','box','psu'].filter(c=>!picks.some(x=>x.p.cat===c))
+ return <details className="smart" open><summary>Comparar com {list.name}</summary>
+ <p>Confirme a fonte, a placa-mãe e a refrigeração com o vendedor. Sem esses modelos, não dá para avaliar a margem de upgrade.</p>
+ {['cpu','gpu','ram','ssd'].map((c,i)=><div key={c} className="line"><b>{pc.spec[['Processador','GPU','RAM','Armazenamento'][i]]}</b><span>{picks.filter(x=>x.p.cat===c).map(x=>x.i.qty+' × '+title(x.p)).join(', ')||'Falta escolher'}</span></div>)}
+ <p>Loja · {brl(quote(pc))} no Pix. Peças selecionadas · {brl(total)} {missing.length||picks.some(({i,p})=>quote(p,i.offer,i.pay)==null)?'(parcial)':''}. Periféricos, frete e serviço de montagem ficam de fora.</p>
+ <button className="link" onClick={()=>go('montar')}>Ajustar minha montagem <ArrowRight size={16}/></button></details>
+}
+function Advice({rows}:{rows:Product[]}){
+ const [mode,set]=useState('Menor preço'),[game,choose]=useState('Cyberpunk 2077')
+ const performance=mode==='Desempenho'||mode==='Custo por FPS'
+ const results=rows.map(p=>{
+ const hit=tests.find(t=>t.gpu===p.model&&t.rt==='Desligado'&&t.game===game&&t.scale==='DLSS Quality')
+ const n=quote(p)
+ const value=mode==='Menor preço'?n:mode==='Consumo'?Number(p.spec.Consumo):mode==='Desempenho'?hit?.avg:mode==='Custo por FPS'&&hit&&n?Math.round(n/hit.avg):mode==='Capacidade de expansão'&&p.cat==='board'?Number(p.spec.Máximo):undefined
+ return {p,value,hit}
+ })
+ const enough=results.every(r=>r.value!=null&&Number.isFinite(r.value))
+ const asc=!['Desempenho','Capacidade de expansão'].includes(mode)
+ const order=results.toSorted((a,b)=>(a.value!-b.value!)*(asc?1:-1))
+ return <div className="insight stack"><div className="actions"><label>Prioridade<select value={mode} onChange={e=>set(e.target.value)}>{['Menor preço','Desempenho','Custo por FPS','Consumo','Capacidade de expansão','Longevidade','Construção'].map(x=><option key={x}>{x}</option>)}</select></label>
+ {performance&&<label>Jogo<select value={game} onChange={e=>choose(e.target.value)}>{[...new Set(tests.filter(t=>t.rt==='Desligado').map(t=>t.game))].map(g=><option key={g}>{g}</option>)}</select></label>}</div>
+ {enough?<><p>{order[0].value===order[1].value?'Empate no primeiro lugar.':title(order[0].p)+' lidera neste critério.'} {mode==='Menor preço'?'Pix observado, sem frete. Confira data e estoque.':mode==='Capacidade de expansão'?'Somente o teto de RAM da placa-mãe.':''}</p>
+ {order.map(x=><div className="split" key={x.p.id}><span>{title(x.p)}</span><b>{mode==='Menor preço'?brl(x.value):mode==='Custo por FPS'?brl(x.value)+'/FPS':x.value+(performance?' FPS':mode==='Consumo'?' W':' GB')}</b></div>)}
+ {performance&&<a className="link" href={order[0].hit?.source} target="_blank" rel="noreferrer">Bancada ComputerBase · 1080p · DLSS Quality · rasterização</a>}</>:<p>Faltam medições equivalentes para classificar todos os modelos. Use as diferenças documentadas na tabela.</p>}</div>
+}
+function Signals({days}:{days:number}){
+ const {ps,go,list}=usePC()
+ const rises=drops(ps,days,-1).map(({p,h})=>[p.id,'+'+h.variation!.toFixed(1).replace('.',',')+'%'])
+ const back=ps.flatMap(p=>p.offers.filter(o=>latest(o).stock==='in'&&o.points.at(-2)?.stock==='out'&&Date.now()-Date.parse(latest(o).at)<days*86400000).map(o=>[p.id,o.store+' · '+stamp(latest(o).at)]))
+ const near=list.items.flatMap(i=>{const n=quote(ps.find(p=>p.id===i.id),i.offer,i.pay);return i.target&&n!=null&&n<=i.target*1.1?[[i.id,n<=i.target?'Meta atingida na consulta':brl(n-i.target)+' acima']]:[]})
+ const low=ps.flatMap(p=>{const h=history(p,days);return h.k>=7&&h.min===quote(p)&&h.valid.at(-1)?.n===h.min?[[p.id,brl(h.min)]]:[]})
+ return <section><h2>Outros sinais do radar</h2><p className="note">Últimos {days} dias. Metas da montagem ativa usam a última consulta disponível, sem frete.</p>
+ {([['Altas confirmadas',rises],['Reposições observadas',back],['No menor Pix do período',low],['Até 10% acima da meta',near]] as const).map(([label,items])=><details className="smart" key={label}><summary>{label} · {items.length}</summary>{items.length?items.map(([id,text],i)=><button className="line w-full" onClick={()=>go('produto',{id})} key={i}>{title(ps.find(p=>p.id===id)!)}<b>{text}</b></button>):<p>Não há observações suficientes ou produtos que atendam a este critério.</p>}</details>)}</section>
 }
